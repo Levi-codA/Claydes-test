@@ -86,6 +86,7 @@ for (const dosya of eventDosyalari) {
 // --- HAZIR OLUNCA ---
 client.once(Events.ClientReady, () => {
   console.log(`[BOT] ${client.user.tag} olarak giriş yapıldı! (Events Sistemi Aktif)`);
+  require('./utils/genel/cekilis').takipBaslat(client);
 
   let sira = 0;
   const durumGuncelle = () => {

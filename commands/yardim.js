@@ -13,6 +13,7 @@ const KATEGORILER = {
   genel: { emoji: "🌟", color: 0x5865F2, commands: [
     ["yardım", "yardim", null], ["ping", "ping", null], ["bilgi", "bilgi", null], ["davet", "davet", null],
     ["dil", "dil", null], ["rank", "rank", "opt_user"], ["oyunlar", "oyunlar", null],
+    ["avatar", "avatar", "opt_user"], ["sunucu-bilgi", "sunucu_bilgi", null], ["afk", "afk", "reason"], ["oylama", "oylama", "question"],
   ] },
   ekonomi: { emoji: "💰", color: 0xF1C40F, commands: [
     ["hesap-bilgi", "hesap_bilgi", "opt_user"], ["param", "param", "opt_user"], ["günlük", "gunluk", null],
@@ -25,11 +26,12 @@ const KATEGORILER = {
   ] },
   eglence: { emoji: "🎉", color: 0xFF69B4, commands: [
     ["ship", "ship", "user"], ["yumruk-at", "yumruk_at", "user"], ["öp", "op", "user"],
-    ["sarıl", "saril", "user"], ["tokat", "tokat", "user"], ["okşa", "oksa", "user"],
+    ["sarıl", "saril", "user"], ["tokat", "tokat", "user"], ["okşa", "oksa", "user"], ["cekilis", "cekilis", "giveaway"],
   ] },
   oyun: { emoji: "🎮", color: 0x57F287, commands: [
     ["bj", "bj", "bet"], ["rulet", "rulet", "opt_bet"], ["tkm", "tkm", null],
     ["crash", "crash", "crash"], ["xox", "xox", "xox"],
+    ["adam-asmaca", "adam_asmaca", null], ["sayi-tahmin", "sayi_tahmin", null], ["hizli-yaz", "hizli_yaz", null],
   ] },
   moderasyon: { emoji: "🛡️", color: 0xED4245, commands: [
     ["ban", "ban", "user_reason"], ["kick", "kick", "user_reason"], ["sil", "sil", "amount"], ["kilitle", "kilitle", "lock"],

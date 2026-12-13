@@ -7,6 +7,7 @@ const { normalize } = require('../utils/core/yardimci');
 const { tdkdeVarMi } = require('../utils/oyun/tdk');
 const { t, dilSec } = require('../utils/dil');
 const eko = require('../utils/ekonomi/ekonomi');
+const AFK = require('../utils/genel/afk');
 
 // Komutlar arası kısa bekleme (aynı kişinin saniyede birden fazla komut göndermesini engeller)
 const komutSogutma = new Map();
@@ -193,6 +194,9 @@ module.exports = {
         args = [...(ALIAS_ARGS[ham] || []), ...parcalar];
       }
     }
+
+    // --- AFK ---
+    AFK.kontrol(message, tr, Boolean(komut) && komutAdi === 'afk');
 
     // --- KOMUT DEĞİLSE: BOT ETİKETİ, OTOMESAJ, OYUNLAR, SOHBET XP'Sİ ---
     if (!komut) {

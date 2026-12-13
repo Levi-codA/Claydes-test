@@ -18,7 +18,8 @@ const ALIAS = {
   'daily': 'gunluk', 'maden': 'maden-kaz', 'madenkaz': 'maden-kaz', 'kazma': 'kazmalar', 'envanter': 'kazmalar', 'inventory': 'kazmalar',
   'rütbe': 'rutbeler', 'rutbe': 'rutbeler', 'level': 'rank', 'seviye': 'rank',
   'top': 'liderlik', 'leaderboard': 'liderlik', 'yumruk': 'yumruk-at', 'kiss': 'op', 'hug': 'saril', 'slap': 'tokat', 'pat': 'oksa',
-  'sos': 'xox', 'tictactoe': 'xox', 'ttt': 'xox', 'lang': 'dil', 'language': 'dil', 'invite': 'davet',
+  'sos': 'xox', 'tictactoe': 'xox', 'ttt': 'xox', 'asmaca': 'adam-asmaca', 'adamasmaca': 'adam-asmaca', 'sayitahmin': 'sayi-tahmin', 'hizliyaz': 'hizli-yaz',
+  'giveaway': 'cekilis', 'anket': 'oylama', 'av': 'avatar', 'sunucu': 'sunucu-bilgi', 'lang': 'dil', 'language': 'dil', 'invite': 'davet',
 };
 
 // Bazı takma adlar komuta otomatik argüman ekler (örn. kilit-aç => kilitle aç)

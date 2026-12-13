@@ -16,6 +16,11 @@ Eski sürümden güncelliyorsan: botu durdur, dosyaları üzerine yaz, `.env`, `
 - **Diller**: sadece Türkçe ve English (`C!dil`).
 - **Yedek sistemi kaldırıldı**, MongoDB kayıtları sadeleştirildi.
 
+## Yeni komutlar
+- **Oyunlar**: `adam-asmaca`, `sayi-tahmin`, `hizli-yaz` (kazanana küçük coin ödülü).
+- **Çekiliş**: `C!cekilis 1h 2 ödül` (butonlu, bot yeniden başlasa da devam eder; Sunucuyu Yönet yetkisi).
+- **Genel**: `oylama`, `avatar`, `sunucu-bilgi`, `afk`.
+
 ## Klasör yapısı
 - `commands/` komutlar (kategori klasörleri), `events/` olaylar, `models/` MongoDB şemaları
 - `utils/core` (alias, yardımcılar, stil, emojiler), `utils/ekonomi`, `utils/oyun`, `utils/botlist`, `utils/moderasyon`

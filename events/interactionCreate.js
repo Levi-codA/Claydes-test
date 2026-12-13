@@ -18,6 +18,7 @@ const { otorolPanel } = require('../utils/moderasyon/otorolPanel');
 const { kod, kisalt } = require('../utils/core/yardimci');
 const { sertifikaButon, sertifikaFormu, sertifikaRedSebebi } = require('../utils/botlist/sertifikaEtkilesim');
 const B = require('../utils/botlist/botlistMesaj');
+const CK = require('../utils/genel/cekilis');
 const { dilAl } = require('../utils/dil');
 
 const EPHEMERAL = 64;
@@ -373,11 +374,12 @@ module.exports = {
     if (!id) return; // buton/menü/form değilse çık
 
     // Sadece bu dosyanın ilgilendiği etkileşimler (yardım ve oyunlar menüleri kendi collector'larında işleniyor)
-    const bizim = id.startsWith('botlist_') || id.startsWith('sertifika_') || id.startsWith('rolal_') || id.startsWith('otorol_') || id.startsWith('reddet_sebep_');
+    const bizim = id.startsWith('botlist_') || id.startsWith('sertifika_') || id.startsWith('rolal_') || id.startsWith('otorol_') || id.startsWith('reddet_sebep_') || id === 'cekilis_katil';
     if (!bizim) return;
 
     try {
       if (interaction.isButton()) {
+        if (id === 'cekilis_katil') return await CK.katil(interaction);
         if (id.startsWith('botlist_')) return await botlistButon(client, interaction, config);
         if (id.startsWith('sertifika_')) return await sertifikaButon(client, interaction);
         if (id.startsWith('rolal_')) return await rolAl(interaction);
