@@ -31,14 +31,6 @@ const sunucuSchema = new mongoose.Schema({
         botlarRolId: String,
         testKanalId: String,
         aktifMi: Boolean            // yoksa açık sayılır
-    },
-
-    sertifika: {
-        basvuruKanalId: String,
-        yetkiliKanalId: String,
-        logKanalId: String,
-        rolId: String,
-        aktifMi: Boolean            // yoksa açık sayılır
     }
 }, { versionKey: false, minimize: true });
 

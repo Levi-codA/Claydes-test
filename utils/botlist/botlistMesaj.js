@@ -14,7 +14,6 @@ const EMOJI = {
   onay: '',       // ✅  "Botunuz onay sırasına eklenmiştir" / "başarıyla onaylanmıştır" / "Tebrikler botunuz onaylandı"
   bekle: '',      // "Şimdi yapmanız gereken sabırlı olup..."
   yetkili: '',    // "Onaylayan yetkili"
-  sertifika: '',  // "Botuna sertifika almaya ne dersin?"
   test: '',       // "#bot-test kanalında bakabilirsin!"
 };
 
@@ -68,12 +67,11 @@ function basvuruEmbed({ guild, botId, sahipId, prefix, tur, tr = TR_VARSAYILAN }
 
 // 2) Onaylanınca aynı mesajın dönüşeceği "onaylandı" mesajı
 //    yetkili: "<@123>" gibi etiket ya da "Otomatik Onay" gibi bir yazı
-function onayEmbed({ guild, botId, sahipId, tur, yetkili, testKanalId, sertifikaKanalId, tr = TR_VARSAYILAN }) {
+function onayEmbed({ guild, botId, sahipId, tur, yetkili, testKanalId, tr = TR_VARSAYILAN }) {
   const ust = [
     satir(EMOJI.onay, tr('bl_m_approved')),
     satir(EMOJI.yetkili, tr('bl_m_approved_by', { yetkili })),
   ];
-  if (sertifikaKanalId) ust.push(satir(EMOJI.sertifika, tr('bl_m_cert_ask', { kanal: sertifikaKanalId })));
 
   const alt = [satir(EMOJI.onay, tr('bl_m_congrats'))];
   if (testKanalId) alt.push(satir(EMOJI.test, tr('bl_m_test', { kanal: testKanalId })));

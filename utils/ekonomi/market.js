@@ -1,4 +1,5 @@
 const eko = require('./ekonomi');
+const Kullanici = require('../../models/Kullanici');
 const { ITEMLER } = require('./populerlik');
 
 // ==========================================================
@@ -25,4 +26,14 @@ function katalog() {
 
 const urunBul = (no) => katalog().flatMap((k) => k.urunler).find((u) => u.no === no) || null;
 
-module.exports = { KATEGORILER, katalog, urunBul };
+// Kazma satın alma. Para yetmezse null, yeterse güncel hesabı döner.
+async function kazmaAl(userId, kazma) {
+  const dusen = await eko.coinDus(userId, kazma.fiyat);
+  if (!dusen) return null;
+  // Aynı kazmadan varsa kullanım hakkı eklenir, yoksa yeni eklenir
+  const guncel = await Kullanici.updateOne({ userId, 'kazmalar.id': kazma.id }, { $inc: { 'kazmalar.$.kalan': kazma.hak } });
+  if (guncel.matchedCount === 0) await Kullanici.updateOne({ userId }, { $push: { kazmalar: { id: kazma.id, kalan: kazma.hak } } });
+  return dusen;
+}
+
+module.exports = { KATEGORILER, katalog, urunBul, kazmaAl };

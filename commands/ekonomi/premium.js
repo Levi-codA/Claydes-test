@@ -9,6 +9,8 @@ const VARSAYILAN_PLANLAR = [
   { adKey: 'ekn_prem_plan_3m', fiyat: '40 TL', eski: '60 TL' },
 ];
 
+const PLAN_ADLARI = { '1 Haftalık Üyelik': 'ekn_prem_plan_1w', '1 Aylık Üyelik': 'ekn_prem_plan_1m', '3 Aylık Üyelik': 'ekn_prem_plan_3m' };
+
 module.exports.run = async (client, message, args, config) => {
   const tr = config.t;
   const k = await eko.hesapGetir(message.author.id);
@@ -16,7 +18,7 @@ module.exports.run = async (client, message, args, config) => {
   const planlar = ayar.planlar || VARSAYILAN_PLANLAR;
   const bot = client.user.username;
 
-  const liste = planlar.map((p) => `💎 • **${bot}+ ${p.adKey ? tr(p.adKey) : p.ad}**\n🔹 ${tr('ekn_prem_price')}: ${p.fiyat}${p.eski ? ` ~~${p.eski}~~` : ''}`).join('\n\n');
+  const liste = planlar.map((p) => `💎 • **${bot}+ ${p.adKey || PLAN_ADLARI[p.ad] ? tr(p.adKey || PLAN_ADLARI[p.ad]) : p.ad}**\n🔹 ${tr('ekn_prem_price')}: ${p.fiyat}${p.eski ? ` ~~${p.eski}~~` : ''}`).join('\n\n');
   const durum = eko.premiumMu(k)
     ? tr('ekn_prem_active', { bitis: `<t:${Math.floor(new Date(k.premiumBitis).getTime() / 1000)}:D>`, kalan: eko.sureYaz(new Date(k.premiumBitis) - Date.now(), config.dil) })
     : tr('ekn_prem_inactive');

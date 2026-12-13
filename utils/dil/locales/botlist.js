@@ -1,4 +1,4 @@
-// Botlist + sertifika sistemi çevirileri. Her anahtar [Türkçe, English] çiftidir (tr/en anahtar kümeleri hep aynı kalır).
+// Botlist sistemi çevirileri. Her anahtar [Türkçe, English] çiftidir (tr/en anahtar kümeleri hep aynı kalır).
 // Türkçe metinler Wumpus Bot List tarzı embed düzenini birebir korur.
 const P = {
   // ---- Ortak ----
@@ -116,79 +116,8 @@ const P = {
   bl_m_queued: ['Botunuz onay sırasına eklenmiştir.', 'Your bot has been added to the approval queue.'],
   bl_m_approved: ['Botunuz başarıyla onaylanmıştır.', 'Your bot has been approved successfully.'],
   bl_m_approved_by: ['Onaylayan yetkili: {yetkili}', 'Approved by: {yetkili}'],
-  bl_m_cert_ask: ['Botuna sertifika almaya ne dersin? <#{kanal}>', 'How about getting your bot certified? <#{kanal}>'],
   bl_m_congrats: ['Tebrikler botunuz onaylandı!', 'Congratulations, your bot is approved!'],
   bl_m_test: ['<#{kanal}> kanalında bakabilirsin!', 'You can check it out in <#{kanal}>!'],
-
-  // ---- Sertifika kurulum ----
-  bl_cert_exists: ['⚠️ Bu sunucuda zaten bir sertifika sistemi var. Yeni ayarlar eskisinin üzerine yazılacak!', '⚠️ This server already has a certificate system. The new settings will overwrite the old ones!'],
-  bl_cert_norole: [
-    '⚠️ Botlist yetkili rolü ayarlı değil. Sertifikaları şimdilik sadece **Yönetici**ler verebilir. (Yetkili rolü için `botlist-kur` kullan.)',
-    '⚠️ The botlist staff role is not set. For now only **Administrators** can grant certificates. (Use `botlist-kur` to set the staff role.)',
-  ],
-  bl_cert_title: ['🛠️ Sertifika Kurulum Sihirbazı', '🛠️ Certificate Setup Wizard'],
-  bl_lbl_cert_apply_ch: ['Sertifika Başvuru Kanalı', 'Certificate Application Channel'],
-  bl_q_cert_apply_ch: ['Sertifika Başvuru Kanalını', 'Certificate Application Channel'],
-  bl_lbl_cert_staff_ch: ['Sertifika Yetkili Kanalı', 'Certificate Staff Channel'],
-  bl_q_cert_staff_ch: ['Sertifika Yetkili Kanalını (başvurular buraya düşer)', 'Certificate Staff Channel (applications arrive here)'],
-  bl_lbl_cert_log_ch: ['Sertifika Log Kanalı', 'Certificate Log Channel'],
-  bl_q_cert_log_ch: ['Sertifika Log Kanalını (sıra ve onay mesajları buraya düşer)', 'Certificate Log Channel (queue and approval messages arrive here)'],
-  bl_lbl_cert_role: ['Sertifikalı Bot Rolü', 'Certified Bot Role'],
-  bl_q_cert_role: ['Sertifikalı Bota Verilecek Rolü', 'Role to Give to Certified Bots'],
-
-  // ---- Sertifika embed'leri (sertifika.js) ----
-  bl_c_log: ['Sertifika Log', 'Certificate Log'],
-  bl_c_queued: ['Botunuz sertifika sırasına eklenmiştir.', 'Your bot has been added to the certificate queue.'],
-  bl_c_about: ['Sertifika Hakkında', 'About Certificates'],
-  bl_c_nohours: ['**{kapanis}** den itibaren sertifika onaylanmaz.', 'Certificates are not approved after **{kapanis}**.'],
-  bl_c_hours: ["Başvurulara {acilis}'den sonra bakılır.", 'Applications are reviewed after {acilis}.'],
-  bl_c_queue: ['Sırada olan botlar: `{sirada}`', 'Bots in the queue: `{sirada}`'],
-  bl_c_done: ['Botunuz başarıyla sertifikalandı.', 'Your bot has been certified successfully.'],
-  bl_c_picked_by: ['Seçen yetkili: <@{id}>', 'Selected by: <@{id}>'],
-  bl_c_issuer: ['Sertifika Veren', 'Certificate Issuer'],
-  bl_c_congrats: ['Tebrikler botunuz artık sertifikalı!', 'Congratulations, your bot is now certified!'],
-  bl_c_total: ['Yetkilinin toplam seçme sayısı: **{toplam}**', "Staff member's total selections: **{toplam}**"],
-  bl_c_rejected: ['Botunuzun sertifika başvurusu reddedildi.', "Your bot's certificate application was rejected."],
-  bl_c_rejected_by: ['Reddeden yetkili: <@{id}>', 'Rejected by: <@{id}>'],
-  bl_c_retry: ['Eksiklerini giderdikten sonra tekrar başvurabilirsin.', 'You can apply again once you have fixed what is missing.'],
-  bl_c_staff_author: ['{tag} -- Yeni Sertifika Başvurusu', '{tag} -- New Certificate Application'],
-  bl_c_staff_tip: ['• **Tüyo:** Sertifikayı vermek veya reddetmek için aşağıdaki butonları kullan.', '• **Tip:** Use the buttons below to grant or reject the certificate.'],
-  bl_c_btn_grant: ['Sertifika Ver', 'Grant Certificate'],
-  bl_c_btn_reject: ['Reddet', 'Reject'],
-
-  // ---- Sertifika etkileşimleri ----
-  bl_c_not_setup: ['❌ Bu sunucuda sertifika sistemi kurulu değil.', '❌ The certificate system is not set up on this server.'],
-  bl_c_closed_long: ['❌ Sertifika başvuruları şu anda **geçici olarak kapalı.**', '❌ Certificate applications are **temporarily closed** right now.'],
-  bl_c_closed: ['❌ Sertifika başvuruları şu anda kapalı.', '❌ Certificate applications are currently closed.'],
-  bl_c_form_title: ['Sertifika Başvuru Formu', 'Certificate Application Form'],
-  bl_c_settings_missing: ['❌ Sertifika ayarları bulunamadı.', '❌ Certificate settings were not found.'],
-  bl_c_granted_author: ['{bot} -- Sertifika Verildi', '{bot} -- Certificate Granted'],
-  bl_c_role_fail: [
-    '⚠️ Sertifika verildi ama **sertifikalı bot rolü** verilemedi (bot sunucuda olmayabilir ya da benim rolüm o rolden düşük).',
-    '⚠️ The certificate was granted, but the **certified bot role** could not be assigned (the bot may not be in the server, or my role may be lower than that role).',
-  ],
-  bl_c_reason_input: ['Sertifikayı neden reddediyorsunuz?', 'Why are you rejecting the certificate?'],
-  bl_c_reason_ph: ['Örn: Komut sayısı yetersiz...', 'e.g. Not enough commands...'],
-  bl_c_msg_intro: [
-    'Botun botlistte onaylandıysa aşağıdaki butona tıklayarak **sertifika** için başvurabilirsin.',
-    'If your bot has been approved on the botlist, you can apply for a **certificate** by clicking the button below.',
-  ],
-  bl_c_msg_required: ['**Bot ID ve bot türü zorunludur.**', '**Bot ID and bot type are required.**'],
-  bl_c_msg_title: ['Botunu Sertifikalandır', 'Get Your Bot Certified'],
-  bl_c_msg_btn: ['Sertifika Başvurusu Yap', 'Apply for a Certificate'],
-  bl_c_msg_sent: ['✅ Başvuru mesajı {kanal} kanalına gönderildi!', '✅ The application message was sent to {kanal}!'],
-  bl_c_sys_on: ['✅ Sertifika sistemi **açıldı**!', '✅ The certificate system was **enabled**!'],
-  bl_c_sys_off: ['✅ Sertifika sistemi **kapatıldı**!', '✅ The certificate system was **disabled**!'],
-  bl_c_not_approved: ['❌ Bu bot botlistte onaylanmış değil. Önce botunun onaylanması gerekir.', '❌ This bot is not approved on the botlist. Your bot must be approved first.'],
-  bl_c_not_owner: ['❌ Bu botun sahibi sen değilsin, sadece bot sahibi sertifika başvurusu yapabilir.', "❌ You aren't the owner of this bot. Only the bot owner can apply for a certificate."],
-  bl_c_pending: ['⏳ Bu bot için zaten bekleyen bir sertifika başvurusu var.', '⏳ There is already a pending certificate application for this bot.'],
-  bl_c_already: ['✅ Bu bot zaten sertifikalı.', '✅ This bot is already certified.'],
-  bl_c_no_channels: ['❌ Sertifika kanalları bulunamadı, lütfen bir yetkiliye haber ver.', '❌ The certificate channels were not found, please notify a staff member.'],
-  bl_c_processing: ['⏳ Bu bot için zaten bir sertifika başvurusu işleniyor.', '⏳ A certificate application for this bot is already being processed.'],
-  bl_c_received: ['✅ Sertifika başvurun alındı! Sonuç {kanal} kanalında duyurulacak.', '✅ Your certificate application was received! The result will be announced in {kanal}.'],
-  bl_c_already_done: ['❌ Bu başvuru zaten sonuçlandırılmış.', '❌ This application has already been resolved.'],
-  bl_c_rejected_ok: ['✅ Sertifika başvurusu reddedildi ve sebep kaydedildi.', '✅ The certificate application was rejected and the reason was saved.'],
-  bl_c_rejected_author: ['{bot} -- Sertifika Reddedildi', '{bot} -- Certificate Rejected'],
 };
 
 const tr = {};

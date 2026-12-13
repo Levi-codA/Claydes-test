@@ -1,6 +1,5 @@
-const Kullanici = require('../../models/Kullanici');
 const eko = require('../../utils/ekonomi/ekonomi');
-const { urunBul } = require('../../utils/ekonomi/market');
+const { urunBul, kazmaAl } = require('../../utils/ekonomi/market');
 const { gonder } = require('../../utils/ekonomi/populerlik');
 const { hataEmbed, uyariEmbed, basariEmbed } = require('../../utils/core/yardimci');
 
@@ -23,15 +22,11 @@ module.exports.run = async (client, message, args, config) => {
 
   // --- Kazmalar ---
   const kazma = urun.kazma;
-  const dusen = await eko.coinDus(message.author.id, kazma.fiyat);
+  const dusen = await kazmaAl(message.author.id, kazma);
   if (!dusen) {
     const k = await eko.hesapGetir(message.author.id);
     return message.reply({ embeds: [hataEmbed(tr('err_money', { coin: eko.sayi(k.coin) }))], allowedMentions: { repliedUser: false } });
   }
-
-  // Aynı kazmadan varsa kullanım hakkı eklenir, yoksa yeni eklenir
-  const guncel = await Kullanici.updateOne({ userId: message.author.id, 'kazmalar.id': kazma.id }, { $inc: { 'kazmalar.$.kalan': kazma.hak } });
-  if (guncel.matchedCount === 0) await Kullanici.updateOne({ userId: message.author.id }, { $push: { kazmalar: { id: kazma.id, kalan: kazma.hak } } });
 
   message.reply({
     embeds: [basariEmbed(tr('buy_pick_ok', { ad: `${kazma.emoji} ${eko.urunAdi(kazma, config.dil)}`, hak: kazma.hak, coin: eko.sayi(dusen.coin), p }))],

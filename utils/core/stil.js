@@ -14,3 +14,12 @@ const baslik = (metin, seviye = 2) => (STIL === 'baslik' ? `${'#'.repeat(seviye)
 const yazar = (client, ad) => ({ name: `${client.user.username} — ${ad}`, iconURL: client.user.displayAvatarURL() });
 
 module.exports = { STIL, baslik, yazar };
+
+// Komut embed'lerinin ortak görünümü: üstte "Bot Adı — Komut", altta botun adı ve saat
+const { EmbedBuilder } = require('discord.js');
+const kart = (client, ad, renk = '#5865F2') => new EmbedBuilder()
+  .setColor(renk)
+  .setAuthor(yazar(client, ad))
+  .setTimestamp();
+
+module.exports.kart = kart;

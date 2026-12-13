@@ -3,6 +3,7 @@ const Kullanici = require('../../models/Kullanici');
 const eko = require('../../utils/ekonomi/ekonomi');
 const { baslik } = require('../../utils/core/stil');
 const { E } = require('../../utils/core/emojiler');
+const { dogrulamaAcik, oyVerdiMi } = require('../../utils/ekonomi/oyDogrula');
 
 // Oy (vote): 12 saatte bir oy ödülü. 24 saat içinde tekrar oy verirsen "seri" artar, ödül çarpanı her seride +0.2 olur.
 // Temel ödül config.json -> "oy": { "temel": 1000 } ile değiştirilebilir.
@@ -30,17 +31,20 @@ function panel(client, user, k, tr, config, simdi = Date.now()) {
     .setTitle(`${client.user.username} | ${tr('vote_title')}`)
     .setThumbnail(user.displayAvatarURL({ size: 256 }))
     .setDescription(
-      `> ${tr('vote_desc')}\n\n──────────────\n` +
+      `> ${tr('vote_desc')}\n\n${tr(dogrulamaAcik(config) ? 'vote_how' : 'vote_off')}\n\n──────────────\n` +
       `${E.oy} ${baslik(tr('vote_votes'), 3)} \`${k.oySayisi || 0}\`\n` +
       `${E.seri} ${baslik(tr('vote_streak'), 3)} \`${seri}\`\n` +
       `${E.coin} ${baslik(tr('vote_reward'), 3)} \`${eko.sayi(sonrakiOdul)} Coin\`\n──────────────`
     );
 
-  const hazir = kalan <= 0;
+  const hazir = kalan <= 0 && dogrulamaAcik(config);
   const satir = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('vote_al').setLabel(tr('vote_title')).setEmoji(E.link).setStyle(hazir ? ButtonStyle.Success : ButtonStyle.Secondary).setDisabled(!hazir),
-    new ButtonBuilder().setCustomId('vote_sayac').setLabel(hazir ? tr('vote_ready') : sayac(kalan)).setEmoji(E.zamanlayici).setStyle(ButtonStyle.Secondary).setDisabled(true)
+    new ButtonBuilder().setCustomId('vote_al').setLabel(tr('vote_claim')).setEmoji(E.coin).setStyle(hazir ? ButtonStyle.Success : ButtonStyle.Secondary).setDisabled(!hazir),
+    new ButtonBuilder().setCustomId('vote_sayac').setLabel(kalan <= 0 ? tr('vote_ready') : sayac(kalan)).setEmoji(E.zamanlayici).setStyle(ButtonStyle.Secondary).setDisabled(true)
   );
+  if (/^https?:\/\//.test(config.oy?.link || '')) {
+    satir.addComponents(new ButtonBuilder().setLabel(tr('vote_page')).setEmoji(E.link).setStyle(ButtonStyle.Link).setURL(config.oy.link));
+  }
   return { embeds: [embed], components: [satir] };
 }
 
@@ -60,6 +64,8 @@ module.exports.run = async (client, message, args, config) => {
   toplayici.on('collect', async (i) => {
     try {
       if (i.customId !== 'vote_al') return;
+      const oy = await oyVerdiMi(config, id);
+      if (oy !== true) return i.reply({ content: tr(oy === false ? 'vote_not_voted' : 'vote_check_fail'), flags: 64 });
       const simdi = Date.now();
       const k = await eko.hesapGetir(id);
       const son = k.sonOy ? new Date(k.sonOy).getTime() : 0;

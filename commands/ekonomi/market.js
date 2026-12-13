@@ -1,6 +1,6 @@
 const { EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder, StringSelectMenuOptionBuilder } = require('discord.js');
 const eko = require('../../utils/ekonomi/ekonomi');
-const { katalog } = require('../../utils/ekonomi/market');
+const { katalog, kazmaAl } = require('../../utils/ekonomi/market');
 const { baslik, yazar } = require('../../utils/core/stil');
 const { E, MARKET_GORSEL } = require('../../utils/core/emojiler');
 
@@ -44,6 +44,17 @@ const menu = (kategoriler, tr, secili) =>
       ))
   );
 
+// Kazma kategorisinde menüden doğrudan satın alma
+const alMenu = (kategori, tr, dil) =>
+  new ActionRowBuilder().addComponents(
+    new StringSelectMenuBuilder()
+      .setCustomId('market_al')
+      .setPlaceholder(tr('mk_buy_ph'))
+      .addOptions(kategori.urunler.map((u) =>
+        new StringSelectMenuOptionBuilder().setLabel(eko.urunAdi(u, dil)).setDescription(`${eko.sayi(u.fiyat)} coin`).setEmoji(u.emoji).setValue(String(u.no))
+      ))
+  );
+
 module.exports.run = async (client, message, args, config) => {
   const tr = config.t;
   const kategoriler = katalog();
@@ -59,11 +70,24 @@ module.exports.run = async (client, message, args, config) => {
 
   toplayici.on('collect', async (i) => {
     try {
-      if (!i.isStringSelectMenu() || i.customId !== 'market_kategori') return;
+      if (!i.isStringSelectMenu()) return;
+      if (i.customId === 'market_al') {
+        const urun = kategoriler.flatMap((k) => k.urunler).find((u) => String(u.no) === i.values[0] && u.tur === 'kazma');
+        if (!urun) return;
+        const hesap = await kazmaAl(message.author.id, urun.kazma);
+        if (!hesap) {
+          const k = await eko.hesapGetir(message.author.id);
+          return i.reply({ content: tr('err_money', { coin: eko.sayi(k.coin) }), flags: 64 });
+        }
+        return i.reply({ content: tr('buy_pick_ok', { ad: `${urun.emoji} ${eko.urunAdi(urun, config.dil)}`, hak: urun.kazma.hak, coin: eko.sayi(hesap.coin), p: config.prefix }), flags: 64 });
+      }
+      if (i.customId !== 'market_kategori') return;
       const kategori = kategoriler.find((k) => k.id === i.values[0]);
       if (!kategori) return;
       const k = await eko.hesapGetir(message.author.id);
-      await i.update({ embeds: [kategoriEmbed(client, kategori, tr, config, k.coin)], components: [menu(kategoriler, tr, kategori.id)] });
+      const bilesenler = [menu(kategoriler, tr, kategori.id)];
+      if (kategori.id === 'kazma') bilesenler.push(alMenu(kategori, tr, config.dil));
+      await i.update({ embeds: [kategoriEmbed(client, kategori, tr, config, k.coin)], components: bilesenler });
     } catch (err) { console.error('[MARKET] Hata:', err); }
   });
 

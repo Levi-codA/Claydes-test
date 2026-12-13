@@ -1,11 +1,10 @@
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, AttachmentBuilder } = require('discord.js');
 const eko = require('../../utils/ekonomi/ekonomi');
-const { xoxGorseli } = require('../../utils/oyun/gorsel');
+const { xoxGorseli } = require('../../utils/gorsel/xox');
 const { hataEmbed, uyariEmbed, kullaniciBul } = require('../../utils/core/yardimci');
 
-// Tic Tac Toe (XOX): her oyuncunun en fazla 4 işareti olur, 5.yi koyunca en eski işaret silinir.
+// Tic Tac Toe (XOX): klasik kurallar. Üçlü yapan kazanır, tahta dolarsa berabere (bahisler iade).
 const CIZGILER = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-const MAX_ISARET = 4, MAX_HAMLE = 60;
 const AYAR = { bosBeklemeMs: 120000 };
 
 function kazananBul(tahta) {
@@ -17,9 +16,6 @@ function kazananBul(tahta) {
 function hamleYap(game, idx) {
   const isaret = game.sira;
   game.tahta[idx] = isaret;
-  game.hamleler[isaret].push(idx);
-  if (game.hamleler[isaret].length > MAX_ISARET) game.tahta[game.hamleler[isaret].shift()] = null;
-  game.sayac++;
   const kazanan = kazananBul(game.tahta);
   if (!kazanan) game.sira = isaret === 'X' ? 'O' : 'X';
   return kazanan;
@@ -50,7 +46,7 @@ function oyunEmbed(game, tr) {
     .setColor('#6D5BD0')
     .setTitle('🎮 Tic Tac Toe')
     .setDescription(
-      tr('gen_xox_turn', { x: `${game.oyuncular.X}`, o: `${game.oyuncular.O}`, sirada: `${sirada}`, isaret: game.sira, bahis: eko.sayi(game.bahis), odul: eko.sayi(game.bahis * 2), not: tr('gen_xox_note') })
+      tr('gen_xox_turn', { x: `${game.oyuncular.X}`, o: `${game.oyuncular.O}`, sirada: `${sirada}`, isaret: game.sira, bahis: eko.sayi(game.bahis), odul: eko.sayi(game.bahis * 2) })
     );
 }
 
@@ -72,7 +68,7 @@ module.exports.run = async (client, message, args, config) => {
   const teklif = new EmbedBuilder()
     .setColor('#6D5BD0')
     .setTitle(tr('gen_xox_offer_t'))
-    .setDescription(tr('gen_xox_offer_d', { rakip: `${rakip}`, user: `${message.author}`, bahis: eko.sayi(bahis), not: tr('gen_xox_note') }))
+    .setDescription(tr('gen_xox_offer_d', { rakip: `${rakip}`, user: `${message.author}`, bahis: eko.sayi(bahis) }))
     .setFooter({ text: tr('gen_xox_offer_footer') });
   const teklifButonlari = new ActionRowBuilder().addComponents(
     new ButtonBuilder().setCustomId('xox_kabul').setLabel(tr('gen_xox_btn_accept')).setStyle(ButtonStyle.Success),
@@ -80,7 +76,7 @@ module.exports.run = async (client, message, args, config) => {
   );
   const msg = await message.reply({ content: `${rakip}`, embeds: [teklif], components: [teklifButonlari] });
 
-  const game = { durum: 'teklif', bahis, oyuncular: { X: message.author, O: rakip }, tahta: Array(9).fill(null), hamleler: { X: [], O: [] }, sira: Math.random() < 0.5 ? 'X' : 'O', sayac: 0, odendi: false };
+  const game = { durum: 'teklif', bahis, oyuncular: { X: message.author, O: rakip }, tahta: Array(9).fill(null), sira: Math.random() < 0.5 ? 'X' : 'O', odendi: false };
   const toplayici = msg.createMessageComponentCollector({ idle: AYAR.bosBeklemeMs, time: 30 * 60 * 1000 });
 
   const iadeEt = async () => {
@@ -91,8 +87,10 @@ module.exports.run = async (client, message, args, config) => {
     }
   };
 
-  async function bitir(i, kazananIsaret, sebep) {
+  async function bitir(i, kazananIsaret) {
     game.durum = 'bitti';
+    toplayici.stop('bitti');
+    await i.deferUpdate().catch(() => {});
     const kazanan = kazananIsaret ? game.oyuncular[kazananIsaret] : null;
     if (kazanan && game.bahis > 0 && !game.odendi) { game.odendi = true; await eko.coinEkle(kazanan.id, game.bahis * 2); }
     if (!kazanan) await iadeEtBeraberlik();
@@ -102,11 +100,9 @@ module.exports.run = async (client, message, args, config) => {
       .setTitle('🎮 Tic Tac Toe')
       .setDescription(kazanan
         ? tr('gen_xox_win', { kazanan: `${kazanan}`, isaret: kazananIsaret }) + (game.bahis > 0 ? tr('gen_xox_prize', { odul: eko.sayi(game.bahis * 2) }) : '')
-        : tr('gen_xox_draw', { sebep: sebep || tr('gen_xox_draw_default') }) + (game.bahis > 0 ? tr('gen_xox_refunded') : ''));
-    await i.update({ content: null, embeds: [embed], components: tahtaButonlari(game, true) }).catch(() => {});
-    toplayici.stop('bitti');
+        : tr('gen_xox_draw', { sebep: tr('gen_xox_draw_default') }) + (game.bahis > 0 ? tr('gen_xox_refunded') : ''));
 
-    // Sonuç görseli (avatarlı tahta) ayrı mesaj olarak gönderilir
+    const yuk = { content: null, embeds: [embed], components: tahtaButonlari(game, true) };
     try {
       const resim = await xoxGorseli({
         tahta: game.tahta,
@@ -114,10 +110,12 @@ module.exports.run = async (client, message, args, config) => {
         oyuncuO: { ad: game.oyuncular.O.username, avatar: game.oyuncular.O.displayAvatarURL({ extension: 'png', size: 128 }) },
         siradaki: game.sira, kazanan: kazanan ? kazanan.username : null,
       });
-      await msg.channel.send({ files: [new AttachmentBuilder(resim, { name: 'xox.png' })] });
+      embed.setImage('attachment://xox.png');
+      yuk.files = [new AttachmentBuilder(resim, { name: 'xox.png' })];
     } catch (err) {
-      console.error('[XOX] Görsel gönderilemedi:', err.message);
+      console.error('[XOX] Görsel çizilemedi:', err.message);
     }
+    await msg.edit(yuk).catch((err) => console.error('[XOX] Sonuç gösterilemedi:', err.message));
   }
   async function iadeEtBeraberlik() {
     if (game.bahis > 0 && !game.odendi) {
@@ -163,7 +161,7 @@ module.exports.run = async (client, message, args, config) => {
 
         const kazanan = hamleYap(game, idx);
         if (kazanan) return bitir(i, kazanan);
-        if (game.sayac >= MAX_HAMLE) return bitir(i, null, tr('gen_xox_draw_long'));
+        if (game.tahta.every(Boolean)) return bitir(i, null);
         return i.update({ embeds: [oyunEmbed(game, tr)], components: tahtaButonlari(game) });
       }
     } catch (err) {

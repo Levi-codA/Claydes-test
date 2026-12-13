@@ -4,6 +4,8 @@ const O = require('../../utils/oyun/sohbetOyunu');
 
 const KELIMELER = ['bilgisayar', 'gökyüzü', 'şemsiye', 'kütüphane', 'yıldız', 'uçurtma', 'kahvaltı', 'dondurma', 'pencere', 'sandalye',
   'müzik', 'deniz', 'ağaç', 'rüzgar', 'çikolata', 'bisiklet', 'öğretmen', 'fırtına', 'kelebek', 'anahtar'];
+const KELIMELER_EN = ['computer', 'umbrella', 'library', 'starlight', 'breakfast', 'window', 'bicycle', 'teacher', 'butterfly', 'keyboard',
+  'mountain', 'rainbow', 'chocolate', 'notebook', 'adventure', 'sandwich', 'elephant', 'calendar', 'diamond', 'whisper'];
 const SURE_MS = 15 * 1000;
 const GORUNMEZ = '​'; // kopyala-yapıştır hilesini engellemek için harflerin arasına konur
 
@@ -12,7 +14,8 @@ module.exports.run = async (client, message, args, config) => {
   if (!(await O.kanaliAl(message, tr))) return;
 
   try {
-    const kelime = KELIMELER[Math.floor(Math.random() * KELIMELER.length)];
+    const liste = config.dil === 'en' ? KELIMELER_EN : KELIMELER;
+    const kelime = liste[Math.floor(Math.random() * liste.length)];
     const panel = (renk, metin) => new EmbedBuilder()
       .setColor(renk)
       .setAuthor(yazar(client, tr('yn_ft_title')))
@@ -22,7 +25,7 @@ module.exports.run = async (client, message, args, config) => {
     const basladi = Date.now();
     const toplayici = message.channel.createMessageCollector({
       time: SURE_MS,
-      filter: (m) => !m.author.bot && m.content.trim().toLocaleLowerCase('tr-TR') === kelime,
+      filter: (m) => !m.author.bot && m.content.trim().toLocaleLowerCase(config.dil === 'en' ? 'en-US' : 'tr-TR') === kelime,
     });
 
     let bitti = false;

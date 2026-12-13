@@ -13,7 +13,7 @@ const P = {
   ekn_t_s: ['{n} saniye', '{n} sec'],
   ekn_t_1s: ['1 saniye', '1 sec'],
 
-  // ---- Rütbeler / burçlar ----
+  // ---- Rütbeler ----
   ekn_rb_usage: ['⚠️ Kullanım: `{p}rütbe-bilgi <1-{n}>`', '⚠️ Usage: `{p}rütbe-bilgi <1-{n}>`'],
   ekn_rb_title: ['Rütbe Bilgisi', 'Rank Info'],
   ekn_rb_need: ['Gereken Seviye', 'Required Level'],
@@ -27,12 +27,6 @@ const P = {
   ],
   ekn_rl_footer: ['Senin seviyen: {seviye} • {tag} Kullandı!', 'Your level: {seviye} • Used by {tag}!'],
   ekn_rank_card: ['{user} — Seviye Kartı', '{user} — Level Card'],
-  ekn_burc_removed: ['✅ Burç bilgin kaldırıldı.', '✅ Your zodiac sign has been removed.'],
-  ekn_burc_usage: ['⚠️ Kullanım: `{p}burç <burcun>`\n**Burçlar:** {liste}', '⚠️ Usage: `{p}burç <your sign>`\n**Signs:** {liste}'],
-  ekn_burc_set: ['✅ Burcun **{burc}** olarak ayarlandı!', '✅ Your zodiac sign was set to **{burc}**!'],
-  ekn_ulke_usage: ['⚠️ Kullanım: `{p}ülke <ülke adı>` (kaldırmak için `sıfırla`)', '⚠️ Usage: `{p}ülke <country name>` (use `reset` to remove)'],
-  ekn_ulke_removed: ['✅ Ülke bilgin kaldırıldı.', '✅ Your country has been removed.'],
-  ekn_ulke_set: ['✅ Ülken **{ulke}** olarak ayarlandı!', '✅ Your country was set to **{ulke}**!'],
 
   // ---- Liderlik ----
   ekn_lb_coin: ['🪙 En Zenginler', '🪙 Richest'],

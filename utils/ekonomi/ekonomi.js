@@ -24,15 +24,6 @@ const KAZMALAR = [
 // Ürün adını sunucu diline göre verir
 const urunAdi = (urun, dil) => (dil === 'en' && urun.adEn ? urun.adEn : urun.ad);
 
-const BURCLAR = ['Koç', 'Boğa', 'İkizler', 'Yengeç', 'Aslan', 'Başak', 'Terazi', 'Akrep', 'Yay', 'Oğlak', 'Kova', 'Balık'];
-
-const BURCLAR_EN = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
-// Burç adını sunucu diline göre verir (veritabanında Türkçe adı saklanır)
-const burcAdi = (burc, dil) => {
-  const i = BURCLAR.indexOf(burc);
-  return dil === 'en' && i >= 0 ? BURCLAR_EN[i] : burc;
-};
-
 const rutbeAdi = (r, botAdi, dil) => `${botAdi} ${dil === 'en' && r.ekEn ? r.ekEn : r.ek}`;
 const rutbeBul = (seviye) => [...RUTBELER].reverse().find((r) => seviye >= r.seviye) || RUTBELER[0];
 const xpGerekli = (seviye) => 100 * seviye;          // seviye -> seviye+1 için gereken XP
@@ -165,6 +156,6 @@ function rozet(k, tr) {
 }
 
 module.exports = {
-  RUTBELER, KAZMALAR, BURCLAR, BURCLAR_EN, burcAdi, urunAdi, rutbeAdi, rutbeBul, xpGerekli, seviyeOdulu, rutbeOdulu,
+  RUTBELER, KAZMALAR, urunAdi, rutbeAdi, rutbeBul, xpGerekli, seviyeOdulu, rutbeOdulu,
   rastgele, sayi, premiumMu, sureYaz, miktarCoz, hesapGetir, coinDus, coinEkle, xpEkle, seviyeBildir, mesajXp, rozet,
 };

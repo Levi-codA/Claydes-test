@@ -1,4 +1,5 @@
 const { EmbedBuilder } = require('discord.js');
+const { kart } = require('../../utils/core/stil');
 const Kullanici = require('../../models/Kullanici');
 const eko = require('../../utils/ekonomi/ekonomi');
 const { uyariEmbed } = require('../../utils/core/yardimci');
@@ -40,15 +41,12 @@ module.exports.run = async (client, message, args, config) => {
   const kirildi = !eleman || eleman.kalan <= 0;
   if (kirildi) await Kullanici.updateOne({ userId: id }, { $pull: { kazmalar: { id: tanim.id } } });
 
-  const embed = new EmbedBuilder()
-    .setColor('#2ECC71')
-    .setAuthor({ name: `${client.user.username} | ${tr('mine_title')}`, iconURL: client.user.displayAvatarURL() })
-    .setDescription(`✅ • ${tr('mine_ok', { p: config.prefix }).replace('\n', '\n🤖 • ')}`)
+  const embed = kart(client, tr('mine_title'), '#2ECC71')
+    .setDescription(`## ${tanim.emoji} +${eko.sayi(kazanc)} 🪙\n${eko.urunAdi(tanim, config.dil)}`)
     .addFields(
-      { name: `🪙 • ${tr('lbl_earned')}`, value: `${eko.sayi(kazanc)} 🪙`, inline: false },
-      { name: `🪓 • ${tr('lbl_pick')}`, value: `**${eko.urunAdi(tanim, config.dil)}** ${tanim.emoji}`, inline: false },
-      { name: `🔮 • ${tr('lbl_xp')}`, value: tr('xp_gained', { xp }), inline: false },
-      { name: `🔧 • ${tr('lbl_uses')}`, value: `${kirildi ? 0 : eleman.kalan}`, inline: false }
+      { name: tr('lbl_xp'), value: `🔮 +${xp}`, inline: true },
+      { name: tr('lbl_uses'), value: `🔧 ${kirildi ? 0 : eleman.kalan}`, inline: true },
+      { name: tr('lbl_coin'), value: `🪙 ${eko.sayi(yeni.coin)}`, inline: true }
     )
     .setFooter({ text: tr('used_footer', { tag: message.author.tag }) });
   await message.reply({ embeds: [embed], allowedMentions: { repliedUser: false } });

@@ -1,4 +1,6 @@
 // İki dilli mesaj sistemi: Türkçe (ana dil) ve English. Çevirisi olmayan anahtarlar Türkçe gösterilir.
+const { komutlariCevir } = require('./komutAdlari');
+
 const DILLER = {
   tr: { ad: 'Türkçe', emoji: '🇹🇷' },
   en: { ad: 'English', emoji: '🇬🇧' },
@@ -23,7 +25,7 @@ const S = {
     lbl_sender: 'Gönderen', lbl_amount: 'Miktar', lbl_receiver: 'Gönderilen', lbl_note: 'Bırakılan not', no_note: 'Bırakılmamış.',
     tr_self: '❌ Kendine para gönderemezsin.',
     acc_title: 'Hesap', acc_intro: 'İşte hesap bilgilerin!',
-    lbl_name: 'Hesap İsmi', lbl_coin: 'Coin', lbl_level: 'Seviye', lbl_country: 'Ülke', lbl_sign: 'Burç',
+    lbl_name: 'Hesap İsmi', lbl_coin: 'Coin', lbl_level: 'Seviye',
     lbl_premium: 'Premium', lbl_badge: 'Rozet', lbl_pop: 'Popülerlik', lbl_rank: 'Rütbe',
     not_set: 'Ayarlanmadı!', active: 'Aktif!', inactive: 'Pasif',
     badge_user: 'Kullanıcı', badge_premium: 'Premium Üye', badge_legend: 'Efsane',
@@ -100,7 +102,7 @@ const S = {
     lbl_sender: 'Sender', lbl_amount: 'Amount', lbl_receiver: 'Receiver', lbl_note: 'Note', no_note: 'No note left.',
     tr_self: "❌ You can't send money to yourself.",
     acc_title: 'Account', acc_intro: 'Here is your account info!',
-    lbl_name: 'Account Name', lbl_coin: 'Coin', lbl_level: 'Level', lbl_country: 'Country', lbl_sign: 'Zodiac',
+    lbl_name: 'Account Name', lbl_coin: 'Coin', lbl_level: 'Level',
     lbl_premium: 'Premium', lbl_badge: 'Badge', lbl_pop: 'Popularity', lbl_rank: 'Rank',
     not_set: 'Not set!', active: 'Active!', inactive: 'Inactive',
     badge_user: 'User', badge_premium: 'Premium Member', badge_legend: 'Legend',
@@ -174,7 +176,8 @@ if (fs.existsSync(LOCALE_KLASOR)) {
 }
 
 function t(dil, anahtar, degiskenler = {}) {
-  const metin = (S[dil] && S[dil][anahtar]) ?? S.tr[anahtar] ?? anahtar;
+  let metin = (S[dil] && S[dil][anahtar]) ?? S.tr[anahtar] ?? anahtar;
+  if (dil === 'en') metin = komutlariCevir(metin);
   return metin.replace(/\{(\w+)\}/g, (_, k) => (degiskenler[k] !== undefined ? degiskenler[k] : `{${k}}`));
 }
 

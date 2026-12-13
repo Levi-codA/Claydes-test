@@ -7,22 +7,25 @@
     "link": "https://satin-alma-sayfan.example",
     "planlar": [
       {
-        "ad": "1 Haftalık Üyelik",
+        "adKey": "ekn_prem_plan_1w",
         "fiyat": "5 TL"
       },
       {
-        "ad": "1 Aylık Üyelik",
+        "adKey": "ekn_prem_plan_1m",
         "fiyat": "15 TL",
         "eski": "20 TL"
       },
       {
-        "ad": "3 Aylık Üyelik",
+        "adKey": "ekn_prem_plan_3m",
         "fiyat": "40 TL",
         "eski": "60 TL"
       }
     ]
   },
   "oy": {
-    "temel": 1000
+    "temel": 1000,
+    "link": "",
+    "dogrulamaUrl": "",
+    "apiAnahtari": ""
   }
 }

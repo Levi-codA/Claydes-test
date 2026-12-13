@@ -1,4 +1,4 @@
-const { EmbedBuilder } = require('discord.js');
+const { kart } = require('../../utils/core/stil');
 const Kullanici = require('../../models/Kullanici');
 const eko = require('../../utils/ekonomi/ekonomi');
 const { normalize } = require('../../utils/core/yardimci');
@@ -21,13 +21,12 @@ module.exports.run = async (client, message, args, config) => {
   const madalya = ['🥇', '🥈', '🥉'];
   const satirlar = await Promise.all(ilk.map(async (k, i) => {
     const u = await client.users.fetch(k.userId).catch(() => null);
-    return `${madalya[i] || `**${i + 1}.**`} ${u ? u.username : `\`${k.userId}\``} — ${tur.yaz(k, tr)}`;
+    return `${madalya[i] || `**${i + 1}.**`} **${u ? u.username : k.userId}**\n└ ${tur.yaz(k, tr)}`;
   }));
 
-  const embed = new EmbedBuilder()
-    .setColor('#F1C40F')
-    .setTitle(tr(tur.baslik))
-    .setDescription(satirlar.join('\n'))
+  const embed = kart(client, tr(tur.baslik), '#F1C40F')
+    .setDescription(satirlar.join('\n\n'))
+    .setThumbnail(client.user.displayAvatarURL({ size: 256 }))
     .setFooter({ text: tr('ekn_lb_footer', { p: config.prefix }) });
   message.reply({ embeds: [embed], allowedMentions: { repliedUser: false } });
 };

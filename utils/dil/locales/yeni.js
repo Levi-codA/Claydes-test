@@ -31,7 +31,7 @@ module.exports = {
     yn_busy: '⚠️ There is already a game in this channel.',
     yn_reward: '\n💰 Reward: **{coin}** 🪙',
     yn_hm_title: 'Hangman', yn_hm_cat: 'Category', yn_hm_wrong: 'Misses',
-    yn_hm_hint: 'Type a **letter** or the whole word (words are Turkish).',
+    yn_hm_hint: 'Type a **letter** or the whole word.',
     yn_hm_win: '🎉 You found the word!', yn_hm_lose: '💀 Game over! The word was **{kelime}**',
     yn_cat_hayvan: 'Animal', yn_cat_sehir: 'City', yn_cat_yiyecek: 'Food', yn_cat_esya: 'Object',
     yn_gs_title: 'Guess the Number', yn_gs_start: 'I picked a number between **1-100**. 60 seconds, anyone can guess!\n⬆️ higher  •  ⬇️ lower',

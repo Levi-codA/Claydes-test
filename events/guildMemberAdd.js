@@ -74,7 +74,6 @@ module.exports = {
                   tur: basvuru.botTur,
                   yetkili: tr('bl_auto_approve'),
                   testKanalId: sunucuAyarlari.botlist.testKanalId,
-                  sertifikaKanalId: sunucuAyarlari.sertifika?.basvuruKanalId,
                   tr,
                 });
                 await eskiMesaj.edit({ embeds: [embed], components: [] }).catch(() => {});

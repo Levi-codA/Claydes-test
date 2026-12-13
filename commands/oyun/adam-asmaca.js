@@ -8,6 +8,12 @@ const KELIMELER = {
   yiyecek: ['karpuz', 'baklava', 'domates', 'patlıcan', 'kayısı', 'mantı', 'lahmacun', 'çikolata', 'dondurma', 'ıspanak', 'fındık', 'börek'],
   esya: ['bardak', 'sandalye', 'anahtar', 'şemsiye', 'gözlük', 'bilgisayar', 'kalemlik', 'yastık', 'makas', 'ayna', 'çanta', 'buzdolabı'],
 };
+const KELIMELER_EN = {
+  hayvan: ['giraffe', 'penguin', 'butterfly', 'crocodile', 'squirrel', 'dolphin', 'octopus', 'kangaroo', 'flamingo', 'hedgehog', 'elephant', 'leopard'],
+  sehir: ['london', 'istanbul', 'toronto', 'madrid', 'vienna', 'chicago', 'sydney', 'amsterdam', 'budapest', 'seoul', 'lisbon', 'dublin'],
+  yiyecek: ['watermelon', 'chocolate', 'pancake', 'tomato', 'avocado', 'sandwich', 'biscuit', 'spinach', 'hazelnut', 'noodles', 'pumpkin', 'yogurt'],
+  esya: ['umbrella', 'backpack', 'keyboard', 'mirror', 'scissors', 'pillow', 'glasses', 'fridge', 'candle', 'ladder', 'wallet', 'blanket'],
+};
 const HAK = 6;
 const SURE_MS = 3 * 60 * 1000;
 
@@ -27,13 +33,16 @@ module.exports.run = async (client, message, args, config) => {
   try {
     const kategoriler = Object.keys(KELIMELER);
     const kategori = kategoriler[Math.floor(Math.random() * kategoriler.length)];
-    const liste = KELIMELER[kategori];
+    const yerel = config.dil === 'en' ? 'en-US' : 'tr-TR';
+    const liste = (config.dil === 'en' ? KELIMELER_EN : KELIMELER)[kategori];
+    const kucuk = (s) => s.toLocaleLowerCase(yerel);
+    const buyuk = (s) => s.toLocaleUpperCase(yerel);
     const kelime = liste[Math.floor(Math.random() * liste.length)];
     const acik = new Set();
     const yanlislar = [];
     const oyuncu = message.author.id;
 
-    const gizli = () => [...kelime].map((h) => (acik.has(h) ? h.toLocaleUpperCase('tr-TR') : '_')).join(' ');
+    const gizli = () => [...kelime].map((h) => (acik.has(h) ? buyuk(h) : '_')).join(' ');
     const panel = (renk, not) => new EmbedBuilder()
       .setColor(renk)
       .setAuthor(yazar(client, tr('yn_hm_title')))
@@ -43,7 +52,7 @@ module.exports.run = async (client, message, args, config) => {
         `**\`${gizli()}\`**`,
         '',
         `• ${tr('yn_hm_cat')}: **${tr(`yn_cat_${kategori}`)}**`,
-        `• ${tr('yn_hm_wrong')}: ${yanlislar.join(', ').toLocaleUpperCase('tr-TR') || '—'} (**${yanlislar.length}/${HAK}**)`,
+        `• ${tr('yn_hm_wrong')}: ${buyuk(yanlislar.join(', ')) || '—'} (**${yanlislar.length}/${HAK}**)`,
         '',
         not,
       ].join('\n'));
@@ -58,7 +67,7 @@ module.exports.run = async (client, message, args, config) => {
     toplayici.on('collect', async (m) => {
       try {
         if (bitti) return;
-        const tahmin = m.content.trim().toLocaleLowerCase('tr-TR');
+        const tahmin = kucuk(m.content.trim());
         const harfSayisi = [...tahmin].length;
 
         if (harfSayisi === 1) {
@@ -78,7 +87,7 @@ module.exports.run = async (client, message, args, config) => {
           const odul = cozuldu ? await O.odulVer(oyuncu, 500) : 0;
           const not = cozuldu
             ? tr('yn_hm_win') + O.odulYazisi(tr, odul)
-            : tr('yn_hm_lose', { kelime: kelime.toLocaleUpperCase('tr-TR') });
+            : tr('yn_hm_lose', { kelime: buyuk(kelime) });
           await msg.edit({ embeds: [panel(cozuldu ? '#2ECC71' : '#E74C3C', not)] });
           return;
         }
@@ -88,7 +97,7 @@ module.exports.run = async (client, message, args, config) => {
 
     toplayici.on('end', () => {
       O.kanaliBirak(message.channel.id);
-      if (!bitti) msg.edit({ embeds: [panel('#F59E0B', tr('yn_hm_lose', { kelime: kelime.toLocaleUpperCase('tr-TR') }))] }).catch(() => {});
+      if (!bitti) msg.edit({ embeds: [panel('#F59E0B', tr('yn_hm_lose', { kelime: buyuk(kelime) }))] }).catch(() => {});
     });
   } catch (err) {
     O.kanaliBirak(message.channel.id);

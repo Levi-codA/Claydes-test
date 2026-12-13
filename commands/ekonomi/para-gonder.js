@@ -1,4 +1,4 @@
-const { EmbedBuilder } = require('discord.js');
+const { kart } = require('../../utils/core/stil');
 const eko = require('../../utils/ekonomi/ekonomi');
 const { hataEmbed, kullaniciBul, kod } = require('../../utils/core/yardimci');
 
@@ -18,16 +18,8 @@ module.exports.run = async (client, message, args, config) => {
   await eko.coinEkle(hedef.id, miktar);
 
   const not = kod(args.slice(2).join(' '), 200);
-  const embed = new EmbedBuilder()
-    .setColor('#3498DB')
-    .setAuthor({ name: `${client.user.username} | ${tr('tr_title')}`, iconURL: client.user.displayAvatarURL() })
-    .setDescription(`✅ • ${tr('tr_ok')}\n🤖 • ${tr('tr_hint', { p: config.prefix })}`)
-    .addFields(
-      { name: `🤖 • ${tr('lbl_sender')}`, value: `${message.author}`, inline: false },
-      { name: `🪙 • ${tr('lbl_amount')}`, value: eko.sayi(miktar), inline: false },
-      { name: `👑 • ${tr('lbl_receiver')}`, value: `${hedef}`, inline: false },
-      { name: `✏️ • ${tr('lbl_note')}`, value: not || tr('no_note'), inline: false }
-    )
+  const embed = kart(client, tr('tr_title'), '#3498DB')
+    .setDescription(`## 🪙 ${eko.sayi(miktar)}\n${message.author} → ${hedef}` + (not ? `\n> ${not}` : ''))
     .setFooter({ text: tr('used_footer', { tag: message.author.tag }) });
   message.reply({ embeds: [embed], allowedMentions: { repliedUser: false } });
 };

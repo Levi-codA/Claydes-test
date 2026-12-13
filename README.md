@@ -7,32 +7,24 @@
 
 Eski sürümden güncelliyorsan: botu durdur, dosyaları üzerine yaz, `.env`, `config.json` ve `data/` klasörünü silme.
 
-## Yenilikler (v3)
-- **Market**: `C!market` kategori menüsü; her ürünün numarası var. `C!satın-al <numara>` (gül/tüy için `C!satın-al 6 @kişi not`). `C!kazmalar` envanterini gösterir.
-- **Oyunlar**: `bj`, `rulet`, `tkm` (+ mevcut `crash`, `xox`).
-- **Vote** (`C!vote`, 12 saatte bir, seri bonusu) ve **Promo** (`C!promo <kod>`; sahip: `promo-olustur`, `promo-liste`, `promo-sil`).
-- **Botlist + Sertifika**: `C!botlist-kur`, `C!sertifika-kur`, `C!bot-test-kanal #kanal`.
-- **Eğlence**: `oksa`, `öp`, `sarıl`, `tokat`, `yumruk-at` embedsiz, GIF'li mesaj atar (canvas yok).
-- **Diller**: sadece Türkçe ve English (`C!dil`).
-- **Yedek sistemi kaldırıldı**, MongoDB kayıtları sadeleştirildi.
-
-## Yeni komutlar
-- **Oyunlar**: `adam-asmaca`, `sayi-tahmin`, `hizli-yaz` (kazanana küçük coin ödülü).
-- **Çekiliş**: `C!cekilis 1h 2 ödül` (butonlu, bot yeniden başlasa da devam eder; Sunucuyu Yönet yetkisi).
-- **Genel**: `oylama`, `avatar`, `sunucu-bilgi`, `afk`.
+## Özellikler
+- **Ekonomi**: `market` (menüden kazma satın alma), `satın-al`, `kazmalar`, `maden-kaz`, `hesap-bilgi` (görselli profil kartı), popülerlik hediyeleri ve unvanları.
+- **Vote**: ödül sadece oy doğrulanınca verilir. `config.json` -> `oy.dogrulamaUrl` boşsa ödül kapalıdır.
+- **Oyunlar**: `bj`, `rulet`, `tkm`, `crash` (grafikli), `xox` (klasik), `adam-asmaca`, `sayi-tahmin`, `hizli-yaz`.
+- **Botlist**, **moderasyon**, **çekiliş**, `oylama`, `afk`, `avatar`, `sunucu-bilgi`.
+- **Diller**: Türkçe ve English. İngilizcede komutların İngilizce adları da çalışır (`C!help`, `C!buy` ...).
 
 ## Klasör yapısı
 - `commands/` komutlar (kategori klasörleri), `events/` olaylar, `models/` MongoDB şemaları
-- `utils/core` (alias, yardımcılar, stil, emojiler), `utils/ekonomi`, `utils/oyun`, `utils/botlist`, `utils/moderasyon`
+- `utils/core` (alias, yardımcılar, stil, emojiler), `utils/dil`, `utils/ekonomi`, `utils/oyun` (oyun mantığı), `utils/gorsel` (canvas çizimleri), `utils/eglence`, `utils/genel`, `utils/botlist`, `utils/moderasyon`
 - `utils/dil/locales/*.js` tüm Türkçe/English metinler (yeni dosya eklersen otomatik birleşir)
 
 ## Ayarlanacak dosyalar
 - `utils/core/emojiler.js`: oyun/market emojileri, kart emojileri, market görseli
-- `utils/botlist/sertifika.js`, `utils/botlist/botlistMesaj.js`: sertifika/botlist emojileri ve görselleri (boş bırakıldı)
+- `utils/botlist/botlistMesaj.js`: botlist emojileri ve görselleri
 - `utils/core/stil.js`: `STIL='kalin'` veya `'baslik'` (başlık stili)
 
 ## Notlar
 - GIF'ler nekos.best / waifu.pics'ten alınır; hosting dışarıya HTTPS çıkışına izin vermeli. Alamazsa komut sadece yazıyla cevap verir.
-- `vote` gerçek oy doğrulaması yapmaz; butonla ödül alınır, 12 saat bekleme vardır.
 - Sohbet XP'si artık sadece hesabı olan kullanıcılara yazılır (veritabanı tasarrufu).
 - Atlas'ta eski `yedeks` ve `seviyes` koleksiyonlarını elle silebilirsin.

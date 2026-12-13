@@ -3,11 +3,11 @@ const {
   TextInputBuilder, TextInputStyle, AttachmentBuilder,
 } = require('discord.js');
 const eko = require('../../utils/ekonomi/ekonomi');
-const { crashGrafigi } = require('../../utils/oyun/gorsel');
+const { crashGrafigi } = require('../../utils/gorsel/crash');
 const { hataEmbed, uyariEmbed } = require('../../utils/core/yardimci');
 
 // Crash: çarpan yükselir, patlamadan önce "Çek" butonuna basanlar bahis × çarpan kazanır.
-const AYAR = { lobiMs: 20000, tickMs: 1500, hiz: 1 }; // hiz: sadece testlerde zamanı hızlandırmak için
+const AYAR = { lobiMs: 20000, tickMs: 2000, hiz: 1 }; // hiz: sadece testlerde zamanı hızlandırmak için
 const MIN_BAHIS = 10, MAX_BAHIS = 5000000, MAX_CARPAN = 20;
 const oyunlar = new Map(); // kanalId -> oyun
 
@@ -43,25 +43,40 @@ const butonlar = (game) => {
 
 const toplamBahis = (game) => [...game.oyuncular.values()].reduce((a, p) => a + p.bahis, 0);
 
+// Embed'in içine o anki grafiği koyar. attachments: [] eski görselin kalmasını engeller.
+function gorselli(game, embed, m, durum) {
+  const payload = { embeds: [embed], files: [], attachments: [] };
+  try {
+    const resim = crashGrafigi({
+      noktalar: game.noktalar.length ? game.noktalar : [{ t: 0, m: 1 }],
+      carpan: m, cokti: durum === 'cr_crashed', altYazi: game.tr(durum),
+    });
+    embed.setImage('attachment://crash.png');
+    payload.files = [new AttachmentBuilder(resim, { name: 'crash.png' })];
+  } catch (err) {
+    console.error('[CRASH] Grafik çizilemedi:', err.message);
+  }
+  return payload;
+}
+
 function lobiPayload(game, prefix) {
   const embed = new EmbedBuilder()
     .setColor('#3B82F6')
-    .setTitle('🚀 Dark · Crash'.replace('Dark', game.botAdi))
+    .setTitle(`🚀 ${game.botAdi} · Crash`)
     .setDescription(game.tr('gen_cr_lobby_desc', { max: MAX_CARPAN.toFixed(2), sn: Math.round(AYAR.lobiMs / 1000), p: prefix }))
     .addFields(
       { name: game.tr('gen_cr_players', { n: game.oyuncular.size }), value: katilimciMetni(game) },
       { name: game.tr('gen_cr_total'), value: `${eko.sayi(toplamBahis(game))} 🪙`, inline: true }
     );
-  return { embeds: [embed], components: butonlar(game) };
+  return { ...gorselli(game, embed, 1, 'cr_waiting'), components: butonlar(game) };
 }
 
 function ucusPayload(game, m) {
   const embed = new EmbedBuilder()
     .setColor('#22C55E')
-    .setTitle(`📈 ${game.botAdi} · Crash`)
-    .setDescription(game.tr('gen_cr_fly_desc', { m: m.toFixed(2) }))
+    .setTitle(`📈 ${game.botAdi} · Crash — ${m.toFixed(2)}x`)
     .addFields({ name: game.tr('gen_cr_players', { n: game.oyuncular.size }), value: katilimciMetni(game) });
-  return { embeds: [embed], components: butonlar(game) };
+  return { ...gorselli(game, embed, m, 'cr_flying'), components: butonlar(game) };
 }
 
 // Bahsi düşer ve oyuncuyu ekler
@@ -92,25 +107,22 @@ async function bitir(game, sonCarpan) {
   oyunlar.delete(game.kanalId);
   if (game.toplayici) game.toplayici.stop('bitti');
 
-  game.noktalar.push({ t: gecenSaniye(game), m: sonCarpan });
+  // Otomatik çekme hedefi patlama noktasına yetişenler ödenir (iki güncelleme arasında kalsa bile)
+  for (const p of game.oyuncular.values()) {
+    if (!p.cekti && p.otoCek && p.otoCek <= sonCarpan) await cek(game, p, p.otoCek);
+  }
+  game.noktalar.push({ t: Math.log(sonCarpan) / 0.075, m: sonCarpan });
 
-  const sonuc = new EmbedBuilder()
+  const embed = new EmbedBuilder()
     .setColor('#EF4444')
     .setTitle(`💥 ${game.botAdi} · Crash — ${sonCarpan.toFixed(2)}x`)
-    .setDescription(game.tr('gen_cr_range_desc', { max: MAX_CARPAN.toFixed(2) }))
     .addFields({ name: game.tr('gen_cr_results', { n: game.oyuncular.size }), value: katilimciMetni(game) });
+  const payload = { ...gorselli(game, embed, sonCarpan, 'cr_crashed'), components: [] };
 
-  await game.mesaj.edit({ embeds: [new EmbedBuilder().setColor('#EF4444').setTitle(game.tr('gen_cr_exploded_t', { m: sonCarpan.toFixed(2) })).setDescription(game.tr('gen_cr_exploded_d'))], components: [] }).catch(() => {});
-
-  const payload = { embeds: [sonuc] };
-  try {
-    const resim = crashGrafigi({ noktalar: game.noktalar, carpan: sonCarpan, cokti: true });
-    sonuc.setImage('attachment://crash.png');
-    payload.files = [new AttachmentBuilder(resim, { name: 'crash.png' })];
-  } catch (err) {
-    console.error('[CRASH] Grafik çizilemedi:', err.message);
-  }
-  await game.mesaj.channel.send(payload).catch((err) => console.error('[CRASH] Sonuç gönderilemedi:', err.message));
+  await game.mesaj.edit(payload).catch(async () => {
+    delete payload.attachments;
+    await game.mesaj.channel.send(payload).catch((err) => console.error('[CRASH] Sonuç gönderilemedi:', err.message));
+  });
 }
 
 async function tick(game) {
@@ -128,6 +140,7 @@ async function tick(game) {
   if ([...game.oyuncular.values()].every((p) => p.cekti)) return bitir(game, game.crashPoint);
 
   await game.mesaj.edit(ucusPayload(game, m)).catch(() => {});
+  if (game.durum !== 'ucuyor') return;
   game.zamanlayici = setTimeout(() => tick(game), AYAR.tickMs);
 }
 

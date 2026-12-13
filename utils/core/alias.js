@@ -1,5 +1,8 @@
 // Takma adlar: yazılan -> gerçek komut dosyası adı
+const { EN_TAKMA_ADLAR } = require('../dil/komutAdlari');
+
 const ALIAS = {
+  ...EN_TAKMA_ADLAR,
   'yardım': 'yardim', 'help': 'yardim', 'komutlar': 'yardim', 'menü': 'yardim', 'menu': 'yardim',
   'satın-al': 'satin-al', 'satinal': 'satin-al', 'buy': 'satin-al', 'kazma-al': 'satin-al', 'kazmaal': 'satin-al',
   'shop': 'market', 'magaza': 'market', 'mağaza': 'market', 'populerlik': 'market', 'popülerlik': 'market',
@@ -7,7 +10,6 @@ const ALIAS = {
   'taskagitmakas': 'tkm', 'rps': 'tkm', 'oy': 'vote', 'oyver': 'vote', 'kod': 'promo',
   'promoolustur': 'promo-olustur', 'promoliste': 'promo-liste', 'promosil': 'promo-sil',
   'bottest': 'bot-test-kanal', 'test-kanal': 'bot-test-kanal',
-  'sertifikakur': 'sertifika-kur', 'sertifika-ayarla': 'sertifika-kur',
   'botlistkur': 'botlist-kur', 'botlist-ayarla': 'botlist-kur',
   'botlistdegistir': 'botlist-değiştir', 'botlist-degistir': 'botlist-değiştir',
   'prefixdegistir': 'prefix-değiştir', 'prefix-degistir': 'prefix-değiştir',

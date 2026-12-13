@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
 const eko = require('../../utils/ekonomi/ekonomi');
+const { kart } = require('../../utils/core/stil');
+const { komutAdi } = require('../../utils/dil/komutAdlari');
 
 // Envanter: sahip olduğun kazmaları gösterir (satın almak için C!market)
 module.exports.run = async (client, message, args, config) => {
@@ -11,10 +12,9 @@ module.exports.run = async (client, message, args, config) => {
     return t ? `${t.emoji} **${eko.urunAdi(t, config.dil)}** — ${x.kalan} ${tr('env_uses')}` : null;
   }).filter(Boolean);
 
-  const embed = new EmbedBuilder()
-    .setColor('#E67E22')
-    .setAuthor({ name: `${client.user.username} | ${tr('env_pick')}`, iconURL: client.user.displayAvatarURL() })
-    .setDescription(`${satirlar.join('\n') || `\`${tr('env_none')}\``}\n\n🏪 \`${config.prefix}market\`  •  ⛏️ \`${config.prefix}maden-kaz\``)
+  const p = config.prefix;
+  const embed = kart(client, tr('env_pick'), '#E67E22')
+    .setDescription(`${satirlar.join('\n') || `\`${tr('env_none')}\``}\n\n🏪 \`${p}market\`  •  ⛏️ \`${p}${komutAdi('maden-kaz', config.dil)}\``)
     .setFooter({ text: tr('mk_balance', { coin: eko.sayi(k.coin) }) });
   message.reply({ embeds: [embed], allowedMentions: { repliedUser: false } });
 };

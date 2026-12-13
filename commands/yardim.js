@@ -7,6 +7,8 @@ const {
   ButtonStyle
 } = require("discord.js");
 
+const { komutAdi } = require("../utils/dil/komutAdlari");
+
 // Komut verisi: açıklamalar `yrd_cmd_<id>`, kullanım metinleri `yrd_u_<anahtar>` çeviri anahtarlarından gelir.
 // [komut adı, çeviri id'si, kullanım anahtarı | null]
 const KATEGORILER = {
@@ -20,7 +22,7 @@ const KATEGORILER = {
     ["para-gönder", "para_gonder", "user_amount_note"], ["maden-kaz", "maden_kaz", null], ["market", "market", null],
     ["satın-al", "satin_al", "buy"], ["kazmalar", "kazmalar", null], ["vote", "vote", null], ["promo", "promo", "code"],
     ["gül-gönder", "gul_gonder", "user_note"], ["tüy-gönder", "tuy_gonder", "user_note"], ["rütbeler", "rutbeler", null],
-    ["rütbe-bilgi", "rutbe_bilgi", "rank_no"], ["ülke", "ulke", "country"], ["burç", "burc", "sign"],
+    ["rütbe-bilgi", "rutbe_bilgi", "rank_no"],
     ["liderlik", "liderlik", "leaderboard"], ["premium", "premium", null], ["premium-ver", "premium_ver", "user_days"],
     ["promo-olustur", "promo_olustur", "promo_create"], ["promo-liste", "promo_liste", null], ["promo-sil", "promo_sil", "code"],
   ] },
@@ -41,7 +43,7 @@ const KATEGORILER = {
   ] },
   botlist: { emoji: "🤖", color: 0x2b2d31, commands: [
     ["botlist-kur", "botlist_kur", null], ["botlist-değiştir", "botlist_degistir", null],
-    ["sertifika-kur", "sertifika_kur", null], ["bot-test-kanal", "bot_test_kanal", "test_channel"],
+    ["bot-test-kanal", "bot_test_kanal", "test_channel"],
   ] },
 };
 
@@ -53,7 +55,7 @@ function getCategories(tr) {
       emoji: c.emoji,
       description: tr(`yrd_catd_${key}`),
       color: c.color,
-      commands: c.commands.map(([name, id, u]) => ({ name, usage: u ? tr(`yrd_u_${u}`) : "", desc: tr(`yrd_cmd_${id}`) })),
+      commands: c.commands.map(([name, id, u]) => ({ name: komutAdi(name, tr.dil), usage: u ? tr(`yrd_u_${u}`) : "", desc: tr(`yrd_cmd_${id}`) })),
     };
   }
   return out;

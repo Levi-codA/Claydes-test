@@ -7,13 +7,7 @@ const basvuruSchema = new mongoose.Schema({
     durum: { type: String, default: 'bekliyor' },
     mesajId: String,
     prefix: String,
-    botTur: String,
-
-    // Sertifika: yok = başvurulmadı, 'bekliyor' = sırada, 'verildi' = sertifikalı
-    sertifikaDurum: String,
-    sertifikaTur: String,
-    sertifikaMesajId: String,
-    sertifikaYetkiliId: String
+    botTur: String
 }, { versionKey: false });
 
 // Aynı bot farklı sunucularda ayrı ayrı başvurabilsin diye (botId + guildId) birlikte benzersiz
