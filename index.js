@@ -80,7 +80,13 @@ for (const dosya of eventDosyalari) {
 // --- HAZIR OLUNCA ---
 client.once(Events.ClientReady, () => {
   console.log(`[BOT] ${client.user.tag} olarak giriş yapıldı! (Events Sistemi Aktif)`);
-  require('./utils/genel/cekilis').takipBaslat(client);
+  // all-in-onee çekiliş + oylama sistemleri
+  try {
+    const CK = require('./aio/Utils/Engagement/çekilişKontrol.js');
+    CK.cekilisleriYukle(client);
+    client.on('interactionCreate', (i) => { Promise.resolve(CK.handleGiveawayInteraction(i, client)).catch((e) => console.error('[CEKILIS]', e)); });
+    require('./aio/Utils/Engagement/oylamaKontrol.js').oylamaKontrolYukle(client);
+  } catch (e) { console.error('[BOT] çekiliş/oylama yüklenemedi:', e.message); }
 
   let sira = 0;
   const durumGuncelle = () => {

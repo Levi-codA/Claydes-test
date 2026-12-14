@@ -3,6 +3,10 @@ const { EN_TAKMA_ADLAR } = require('../dil/komutAdlari');
 
 const ALIAS = {
   ...EN_TAKMA_ADLAR,
+  'temizle': 'sil', 'clean': 'sil', 'purge': 'sil', 'kanal-kilitle': 'kilitle', 'kanalkilitle': 'kilitle', 'botinfo': 'bot-bilgi', 'botbilgi': 'bot-bilgi',
+  'sayı': 'say', 'stats': 'say', 'uptime': 'aktiflik-süresi', 'aktiflik': 'aktiflik-süresi', 'kaccm': 'kaç-cm', 'cm': 'kaç-cm', 'tersyaz': 'ters-yazı', 'led': 'led-yazı',
+  'mute': 'timeout', 'sustur': 'timeout', 'rolver': 'rol-ver', 'rolal': 'rol-al', 'slowmode': 'yavaşmod', 'yavasmod': 'yavaşmod', 'nick': 'nickname-değiştir', 'takma-ad': 'nickname-değiştir',
+  'toplurol': 'toplu-rol', 'anketbaşlat': 'oylama-başlat', 'oylamabaslat': 'oylama-başlat', 'emojibilgi': 'emoji-bilgi', 'rolüyeleri': 'roldekiler', 'wanted': 'wanted',
   'yardım': 'yardim', 'help': 'yardim', 'komutlar': 'yardim', 'menü': 'yardim', 'menu': 'yardim',
   'satın-al': 'satin-al', 'satinal': 'satin-al', 'buy': 'satin-al', 'kazma-al': 'satin-al', 'kazmaal': 'satin-al',
   'shop': 'market', 'magaza': 'market', 'mağaza': 'market', 'populerlik': 'market', 'popülerlik': 'market',
