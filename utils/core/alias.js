@@ -9,7 +9,6 @@ const ALIAS = {
   'blackjack': 'bj', '21': 'bj', 'rus-ruleti': 'rulet', 'roulette': 'rulet',
   'taskagitmakas': 'tkm', 'rps': 'tkm', 'oy': 'vote', 'oyver': 'vote', 'kod': 'promo',
   'promoolustur': 'promo-olustur', 'promoliste': 'promo-liste', 'promosil': 'promo-sil',
-  'bottest': 'bot-test-kanal', 'test-kanal': 'bot-test-kanal',
   'botlistkur': 'botlist-kur', 'botlist-ayarla': 'botlist-kur',
   'botlistdegistir': 'botlist-değiştir', 'botlist-degistir': 'botlist-değiştir',
   'prefixdegistir': 'prefix-değiştir', 'prefix-degistir': 'prefix-değiştir',

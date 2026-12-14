@@ -1,7 +1,7 @@
-# Claydes Bot v3 (micup.gg)
+# Claydes Bot v4 (micup.gg)
 
 ## Kurulum
-1. `.env` dosyası oluştur: `BOT_TOKEN=...` ve `MONGO_URI=...`
+1. `.env` dosyası oluştur: `BOT_TOKEN=...` (veritabanı gerekmez, MongoDB kaldırıldı)
 2. `config.ornek.json` dosyasını `config.json` olarak kopyala; `prefix`, `ownerIds` (kendi ID'n) ve `oy.temel` (vote ödülü) değerlerini düzenle.
 3. Host `npm install` yapar, `npm start` ile başlar (Node 18+).
 
@@ -15,7 +15,7 @@ Eski sürümden güncelliyorsan: botu durdur, dosyaları üzerine yaz, `.env`, `
 - **Diller**: Türkçe ve English. İngilizcede komutların İngilizce adları da çalışır (`C!help`, `C!buy` ...).
 
 ## Klasör yapısı
-- `commands/` komutlar (kategori klasörleri), `events/` olaylar, `models/` MongoDB şemaları
+- `commands/` komutlar (kategori klasörleri), `events/` olaylar, `models/` veri şemaları
 - `utils/core` (alias, yardımcılar, stil, emojiler), `utils/dil`, `utils/ekonomi`, `utils/oyun` (oyun mantığı), `utils/gorsel` (canvas çizimleri), `utils/eglence`, `utils/genel`, `utils/botlist`, `utils/moderasyon`
 - `utils/dil/locales/*.js` tüm Türkçe/English metinler (yeni dosya eklersen otomatik birleşir)
 
@@ -27,4 +27,4 @@ Eski sürümden güncelliyorsan: botu durdur, dosyaları üzerine yaz, `.env`, `
 ## Notlar
 - GIF'ler nekos.best / waifu.pics'ten alınır; hosting dışarıya HTTPS çıkışına izin vermeli. Alamazsa komut sadece yazıyla cevap verir.
 - Sohbet XP'si artık sadece hesabı olan kullanıcılara yazılır (veritabanı tasarrufu).
-- Atlas'ta eski `yedeks` ve `seviyes` koleksiyonlarını elle silebilirsin.
+- Veriler `data/db/*.json` dosyalarında tutulur (MongoDB yok). Bu klasörü yedekle, güncellerken silme. Büyük bir bot için ileride gerçek veritabanına geçilebilir.

@@ -1,7 +1,7 @@
-const mongoose = require('mongoose');
+const db = require('../utils/core/veritabani');
 
 // Yer kazanmak için boş/null alanlar kaydedilmez, tarih damgası ve __v yoktur.
-const sunucuSchema = new mongoose.Schema({
+const sunucuSchema = new db.Schema({
     guildId: { type: String, required: true, unique: true },
 
     // Yoksa config.json'daki prefix kullanılır
@@ -29,9 +29,8 @@ const sunucuSchema = new mongoose.Schema({
         yetkiliKanalId: String,
         gelistiriciRolId: String,
         botlarRolId: String,
-        testKanalId: String,
         aktifMi: Boolean            // yoksa açık sayılır
     }
 }, { versionKey: false, minimize: true });
 
-module.exports = mongoose.model('Sunucu', sunucuSchema);
+module.exports = db.model('Sunucu', sunucuSchema);

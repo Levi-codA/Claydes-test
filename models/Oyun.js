@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
+const db = require('../utils/core/veritabani');
 
-const oyunSchema = new mongoose.Schema({
+const oyunSchema = new db.Schema({
     guildId: { type: String, required: true },
     channelId: { type: String, required: true, unique: true },
     type: { type: String, enum: ['sayi', 'kelime'], required: true },
@@ -16,4 +16,4 @@ const oyunSchema = new mongoose.Schema({
     }
 }, { versionKey: false });
 
-module.exports = mongoose.model('Oyun', oyunSchema);
+module.exports = db.model('Oyun', oyunSchema);

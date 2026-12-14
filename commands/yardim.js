@@ -43,7 +43,6 @@ const KATEGORILER = {
   ] },
   botlist: { emoji: "🤖", color: 0x2b2d31, commands: [
     ["botlist-kur", "botlist_kur", null], ["botlist-değiştir", "botlist_degistir", null],
-    ["bot-test-kanal", "bot_test_kanal", "test_channel"],
   ] },
 };
 

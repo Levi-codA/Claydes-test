@@ -1,8 +1,8 @@
-const mongoose = require('mongoose');
+const db = require('../utils/core/veritabani');
 
 // Global ekonomi hesabı (tüm sunucularda aynı hesap kullanılır).
 // Yer kazanmak için: tarih damgası (timestamps) ve __v alanı yok, boş/null alanlar kaydedilmez.
-const kullaniciSchema = new mongoose.Schema({
+const kullaniciSchema = new db.Schema({
   userId: { type: String, required: true, unique: true },
   coin: { type: Number, default: 0 },
   xp: { type: Number, default: 0 },
@@ -20,4 +20,4 @@ const kullaniciSchema = new mongoose.Schema({
   sonOy: Date,
 }, { versionKey: false });
 
-module.exports = mongoose.model('Kullanici', kullaniciSchema);
+module.exports = db.model('Kullanici', kullaniciSchema);

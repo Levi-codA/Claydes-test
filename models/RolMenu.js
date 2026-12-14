@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
+const db = require('../utils/core/veritabani');
 
-const rolMenuSchema = new mongoose.Schema({
+const rolMenuSchema = new db.Schema({
     guildId: { type: String, required: true },
     channelId: { type: String, required: true },
     messageId: { type: String, required: true, unique: true },
@@ -12,4 +12,4 @@ const rolMenuSchema = new mongoose.Schema({
     }]
 }, { versionKey: false });
 
-module.exports = mongoose.model('RolMenu', rolMenuSchema);
+module.exports = db.model('RolMenu', rolMenuSchema);

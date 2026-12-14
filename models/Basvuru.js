@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
+const db = require('../utils/core/veritabani');
 
-const basvuruSchema = new mongoose.Schema({
+const basvuruSchema = new db.Schema({
     botId: { type: String, required: true },
     sahipId: { type: String, required: true },
     guildId: { type: String, required: true },
@@ -13,4 +13,4 @@ const basvuruSchema = new mongoose.Schema({
 // Aynı bot farklı sunucularda ayrı ayrı başvurabilsin diye (botId + guildId) birlikte benzersiz
 basvuruSchema.index({ botId: 1, guildId: 1 }, { unique: true });
 
-module.exports = mongoose.model('Basvuru', basvuruSchema);
+module.exports = db.model('Basvuru', basvuruSchema);

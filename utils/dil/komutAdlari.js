@@ -15,7 +15,7 @@ const KOMUTLAR = {
   'sil': ['clear', 'sil'], 'kilitle': ['lock', 'kilitle'], 'otorol': ['autorole', 'otorol'], 'otomesaj': ['autoreply', 'otomesaj'],
   'hayalet-ping': ['ghostping', 'hayalet-ping'], 'log-ayarla': ['setlog', 'log-ayarla'], 'rol-kur': ['rolemenu', 'rol-kur'],
   'prefix-değiştir': ['setprefix', 'prefix-değiştir'], 'botlist-kur': ['botlist-setup', 'botlist-kur'],
-  'botlist-değiştir': ['botlist-edit', 'botlist-değiştir'], 'bot-test-kanal': ['test-channel', 'bot-test-kanal'],
+  'botlist-değiştir': ['botlist-edit', 'botlist-değiştir'],
 };
 
 const komutAdi = (ad, dil) => (dil === 'en' && KOMUTLAR[ad] ? KOMUTLAR[ad][0] : ad);

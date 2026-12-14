@@ -211,7 +211,6 @@ module.exports = {
     yrd_cmd_enable: 'Kapatılan komutu tekrar açar.',
     yrd_cmd_botlist_kur: 'Botlist sistemini adım adım kurar.',
     yrd_cmd_botlist_degistir: 'Mevcut botlist ayarlarını değiştirir.',
-    yrd_cmd_bot_test_kanal: 'Onay mesajında gösterilecek bot test kanalını ayarlar.',
   },
 
   en: {
@@ -425,6 +424,5 @@ module.exports = {
     yrd_cmd_enable: 'Re-enables a disabled command.',
     yrd_cmd_botlist_kur: 'Sets up the botlist system step by step.',
     yrd_cmd_botlist_degistir: 'Changes the current botlist settings.',
-    yrd_cmd_bot_test_kanal: 'Sets the bot test channel shown in the approval message.',
   },
 };

@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
+const db = require('../utils/core/veritabani');
 
-const cekilisSchema = new mongoose.Schema({
+const cekilisSchema = new db.Schema({
   guildId: String,
   channelId: String,
   messageId: { type: String, index: true },
@@ -12,4 +12,4 @@ const cekilisSchema = new mongoose.Schema({
   dil: String,
 }, { versionKey: false });
 
-module.exports = mongoose.model('Cekilis', cekilisSchema);
+module.exports = db.model('Cekilis', cekilisSchema);

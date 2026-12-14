@@ -88,7 +88,6 @@ async function botlistButon(client, interaction, config) {
       sahipId: basvuranId,
       tur: basvuru?.botTur,
       yetkili: `${interaction.user}`,
-      testKanalId: sunucu.botlist.testKanalId,
       tr,
     });
 

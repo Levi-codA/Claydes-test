@@ -69,9 +69,6 @@ const P = {
   bl_panel_state: ['Sistem Durumu', 'System Status'],
   bl_panel_on: ['🟢 Açık', '🟢 On'],
   bl_panel_off: ['🔴 Kapalı', '🔴 Off'],
-  bl_test_off: ['✅ Bot test kanalı kaldırıldı. Onay mesajında bu satır artık görünmeyecek.', '✅ The bot test channel was removed. This line will no longer appear in the approval message.'],
-  bl_test_usage: ['❌ Kullanım: `{p}bot-test-kanal #kanal` (kaldırmak için `{p}bot-test-kanal kapat`)', '❌ Usage: `{p}bot-test-kanal #channel` (to remove it: `{p}bot-test-kanal kapat`)'],
-  bl_test_set: ['✅ Bot test kanalı {kanal} olarak ayarlandı.', '✅ The bot test channel was set to {kanal}.'],
 
   // ---- Botlist başvuru / onay / red (interactionCreate, guildMemberAdd) ----
   bl_not_setup: ['❌ Bu sunucuda botlist sistemi kurulu değil.', '❌ The botlist system is not set up on this server.'],
@@ -117,7 +114,6 @@ const P = {
   bl_m_approved: ['Botunuz başarıyla onaylanmıştır.', 'Your bot has been approved successfully.'],
   bl_m_approved_by: ['Onaylayan yetkili: {yetkili}', 'Approved by: {yetkili}'],
   bl_m_congrats: ['Tebrikler botunuz onaylandı!', 'Congratulations, your bot is approved!'],
-  bl_m_test: ['<#{kanal}> kanalında bakabilirsin!', 'You can check it out in <#{kanal}>!'],
 };
 
 const tr = {};

@@ -2,7 +2,6 @@ const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
 
 const { Client, Collection, GatewayIntentBits, Partials, Events, ActivityType } = require('discord.js');
-const mongoose = require('mongoose');
 const fs = require('fs');
 
 // Prefix ve diğer ayarlar config.json'dan okunur (dosya yoksa varsayılan prefix kullanılır)
@@ -13,9 +12,8 @@ try {
   console.log('[BİLGİ] config.json bulunamadı, varsayılan ayarlar kullanılacak.');
 }
 
-// Token ve MongoDB adresi .env dosyasından (ya da panelin ortam değişkenlerinden) okunur
+// Token .env dosyasından (ya da panelin ortam değişkenlerinden) okunur
 const TOKEN = process.env.BOT_TOKEN;
-const MONGO_URI = process.env.MONGO_URI;
 
 // --- BOT BEKLENMEDİK HATADA KAPANMASIN ---
 process.on('unhandledRejection', (err) => console.error('[HATA] İşlenmeyen söz (unhandledRejection):', err));
@@ -23,10 +21,6 @@ process.on('uncaughtException', (err) => console.error('[HATA] Yakalanmayan hata
 
 if (!TOKEN) {
   console.error('[HATA] .env dosyasında BOT_TOKEN bulunamadı. Micup bot tokenını yazın.');
-  process.exit(1);
-}
-if (!MONGO_URI) {
-  console.error('[HATA] .env dosyasında MONGO_URI bulunamadı. MongoDB bağlantı adresini yazın.');
   process.exit(1);
 }
 
@@ -107,20 +101,8 @@ client.once(Events.ClientReady, () => {
   setInterval(durumGuncelle, 15000);
 });
 
-// --- VERİTABANINA BAĞLAN VE BOTU BAŞLAT ---
+// --- BOTU BAŞLAT (veriler data/db klasöründe yerel dosyalarda tutulur) ---
 (async () => {
-  try {
-    await mongoose.connect(MONGO_URI);
-    console.log('[DB] MongoDB bağlantısı başarılı!');
-  } catch (err) {
-    console.error('[DB] MongoDB bağlantı hatası:', err.message);
-    process.exit(1);
-  }
-
-  // Başvuru indeksini (botId + guildId) güncelle; eski "botId tek başına benzersiz" indeksini kaldırır
-  try { await require('./models/Basvuru').syncIndexes(); }
-  catch (err) { console.error('[DB] Basvuru indeksleri güncellenemedi:', err.message); }
-
   try {
     await client.login(TOKEN);
   } catch (err) {
