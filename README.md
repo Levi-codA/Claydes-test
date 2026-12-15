@@ -526,4 +526,4 @@ Micup'ta slash komutu olmadığı için iki ek klasör var; all-in-onee kodları
 - `Events/Message/micupPrefix.js`: `C!komut ...` yazılınca slash komutlarını prefix olarak çalıştırır (Components V2 çıktısı embed'e çevrilir, `Micup/uyum.js`).
 - `Micup/komutlar/`: **ship, öp, sarıl, yumruk-at, okşa** kendi prefix kodlarıyla çalışır (all-in-onee'nin ship'i kullanılmaz).
 
-`Settings/.env` içine şunları yaz: `DISCORD_TOKEN=...`, istersen `PREFIX=C!` (varsayılan C!) ve `BOT_DILI=tr` veya `en` (sadece ship/öp/sarıl/yumruk-at/okşa için). Kurulum: `npm install`, sonra `node arvis.js`.
+`Settings/.env` içine şunları yaz: `DISCORD_TOKEN=...`, istersen `PREFIX=C!` (varsayılan C!) ve `BOT_DILI=tr` veya `en` (sadece ship/öp/sarıl/yumruk-at/okşa için). Kurulum: `npm install`, sonra `node arvis.js` (ya da host için `index.js`, aynı işi yapar).
