@@ -1,22 +1,19 @@
 const { Client, GatewayIntentBits, Partials } = require('discord.js');
 
-// Micup için: Discord'dan farklı bir API adresi gerekiyorsa Settings/.env içine
-//   MICUP_API_URL=https://...      (REST adresi, ör. https://micup.gg/api)
-//   MICUP_CDN_URL=https://...      (isteğe bağlı, avatar/görsel adresi)
-// yazılır. Boşsa discord.js varsayılan Discord adreslerini kullanır.
+// Micup adresleri (micup.gg/.well-known ayar dosyasından): REST https://micup.gg/api, gateway wss://micup.gg/gateway,
+// CDN https://static.micup.gg. API sürümü 1. Değiştirmek istersen Settings/.env içine yaz:
+//   MICUP_API_URL=...   MICUP_CDN_URL=...   MICUP_API_VERSION=1
 function createDiscordClient() {
-  const options = {
+  const temiz = (v, varsayilan) => String(v || varsayilan).trim().replace(/\/+$/, '');
+  const api = temiz(process.env.MICUP_API_URL, 'https://micup.gg/api');
+  const cdn = temiz(process.env.MICUP_CDN_URL, 'https://static.micup.gg');
+  const surum = Number(process.env.MICUP_API_VERSION || 1) || 1;
+  return new Client({
     intents: Object.values(GatewayIntentBits).filter(Number.isInteger),
     partials: Object.values(Partials).filter(Number.isInteger),
-  };
-  const api = (process.env.MICUP_API_URL || '').trim().replace(/\/+$/, '');
-  const cdn = (process.env.MICUP_CDN_URL || '').trim().replace(/\/+$/, '');
-  if (api || cdn) {
-    options.rest = {};
-    if (api) options.rest.api = api;
-    if (cdn) options.rest.cdn = cdn;
-  }
-  return new Client(options);
+    rest: { api, cdn, version: surum },
+    ws: { version: surum },
+  });
 }
 
 module.exports = { createDiscordClient };
