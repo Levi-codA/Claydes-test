@@ -9,7 +9,6 @@
   "scripts": {
     "test": "node arvis.js",
     "arviis:dev": "nodemon arvis.js",
-    "lint": "eslint . --config .github/eslint.config.mjs",
     "dashboard:password": "node Dashboard/scripts/password.js"
   },
   "dependencies": {
@@ -17,14 +16,10 @@
     "@discordjs/voice": "^0.19.2",
     "@napi-rs/canvas": "^1.1.1",
     "@snazzah/davey": "^0.2.0",
-    "apify-client": "^2.26.0",
     "archiver": "^8.0.0",
     "ascii-table": "^0.0.9",
     "axios": "^1.21.1",
     "bcryptjs": "^3.0.3",
-    "canvafy": "^7.2.1",
-    "canvas": "^3.1.0",
-    "cheerio": "^1.0.0",
     "child_process": "^1.0.2",
     "cpu-stat": "^2.0.1",
     "dayjs": "^1.11.13",
@@ -50,8 +45,6 @@
     "os": "^0.1.2",
     "path": "^0.12.7",
     "play-dl": "^1.9.7",
-    "pm2": "^7.1.2",
-    "puppeteer": "^25.16.0",
     "qrcode": "^1.5.4",
     "qrcode-reader": "^1.0.4",
     "request": "^2.88.2",
@@ -63,16 +56,5 @@
     "yaml": "^2.9.1",
     "youtube-ext": "^1.1.25",
     "youtubei.js": "18.3.0"
-  },
-  "allowScripts": {
-    "canvas@3.1.0": true,
-    "esbuild@0.27.7": true,
-    "ffmpeg-static@5.3.0": true,
-    "puppeteer@24.31.0": true
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.14.0",
-    "globals": "^17.14.0"
   }
 }
