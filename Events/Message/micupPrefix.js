@@ -2,6 +2,7 @@
 // Ship / öp / sarıl / yumruk-at / okşa komutları Micup/komutlar içindeki prefix kodlarıyla çalışır.
 const fs = require('fs');
 const path = require('path');
+require('../../Micup/yama');
 const { calistir } = require('../../Micup/uyum');
 const { t } = require('../../Micup/utils/dil');
 

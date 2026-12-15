@@ -97,4 +97,28 @@ async function calistir(komut, ad, client, message, args, prefix) {
   catch (e) { console.error(`🔴 [MİCUP-PREFIX] ${ad}:`, e); return message.reply({ content: '⚠️ Bir hata oluştu.', allowedMentions: { repliedUser: false } }).catch(() => null); }
 }
 
-module.exports = { calistir, hazirla, v2Embed };
+// Gerçek etkileşim/mesaj gönderimlerinde (buton, menü, edit...) V2 bileşenlerini embed'e çevirir; diğer her şeyi olduğu gibi bırakır.
+const V2_BAYRAK = 32768;
+function v2Temizle(p) {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return p;
+  const comps = p.components;
+  const v2 = Array.isArray(comps) && comps.some((c) => { const j = typeof c?.toJSON === 'function' ? c.toJSON() : c; return j?.type === 17 || j?.type === 10; });
+  const bayrakVar = typeof p.flags === 'number' && (p.flags & V2_BAYRAK);
+  if (!v2 && !bayrakVar) return p;
+  const o = { ...p };
+  if (typeof o.flags === 'number') { o.flags = o.flags & ~V2_BAYRAK; if (!o.flags) delete o.flags; }
+  if (v2) {
+    const embeds = [...(o.embeds || [])]; const rows = [];
+    for (const c of comps) {
+      const j = typeof c?.toJSON === 'function' ? c.toJSON() : c;
+      if (j?.type === 17) { const r = v2Embed(j); embeds.push(r.embed); rows.push(...r.rows); }
+      else if (j?.type === 10) embeds.push(new EmbedBuilder().setDescription(j.content || '\u200b'));
+      else rows.push(c);
+    }
+    o.components = rows.slice(0, 5); if (embeds.length) o.embeds = embeds.slice(0, 10);
+    if (!o.content && !o.embeds?.length && !o.files?.length && !o.components?.length) o.content = '\u200b';
+  }
+  return o;
+}
+
+module.exports = { calistir, hazirla, v2Embed, v2Temizle };
