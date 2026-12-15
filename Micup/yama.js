@@ -46,3 +46,39 @@ for (const ad of ['TextChannel', 'NewsChannel', 'VoiceChannel', 'StageChannel', 
   yeni.__micup = true;
   Sinif.prototype.createWebhook = yeni;
 }
+
+// Uygulama emojileri Micup'ta olmadığı için emoji aramaları boş (null) dönüyor. Düğme/menü emojisi boşsa
+// hata vermesin, emojisiz çalışsın. Emojisi de yazısı da olmayan düğmeye yedek yazı konur.
+for (const ad of ['ButtonBuilder', 'StringSelectMenuOptionBuilder']) {
+  const Sinif = djs[ad];
+  const eski = Sinif?.prototype?.setEmoji;
+  if (typeof eski !== 'function' || eski.__micup) continue;
+  const yeni = function (emoji) {
+    if (!emoji) return this;
+    if (typeof emoji === 'object' && !emoji.id && !emoji.name) return this;
+    try { return eski.call(this, emoji); } catch { return this; }
+  };
+  yeni.__micup = true;
+  Sinif.prototype.setEmoji = yeni;
+}
+{
+  const B = djs.ButtonBuilder;
+  const eskiJson = B?.prototype?.toJSON;
+  if (typeof eskiJson === 'function' && !eskiJson.__micup) {
+    const yeniJson = function (...a) {
+      const d = this.data || {};
+      if (!d.label && !d.emoji) d.label = '•';
+      return eskiJson.apply(this, a);
+    };
+    yeniJson.__micup = true;
+    B.prototype.toJSON = yeniJson;
+  }
+}
+{
+  const eskiReact = djs.Message?.prototype?.react;
+  if (typeof eskiReact === 'function' && !eskiReact.__micup) {
+    const yeniReact = function (emoji, ...r) { return emoji ? eskiReact.call(this, emoji, ...r) : Promise.resolve(null); };
+    yeniReact.__micup = true;
+    djs.Message.prototype.react = yeniReact;
+  }
+}
