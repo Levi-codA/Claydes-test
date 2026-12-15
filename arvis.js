@@ -22,12 +22,6 @@ const DISCORD_TOKEN = getRequiredEnv("DISCORD_TOKEN");
 const client = global.client = createDiscordClient();
 require('./Utils/Core/clientErrors').installClientErrorHandler(client);
 
-const { Player } = require('discord-player');
-const { DefaultExtractors } = require('@discord-player/extractor');
-const { SpotifyExtractor } = require('discord-player-spotify');
-const { YoutubeMusicExtractor } = require('./Utils/Media/musicService');
-const { bindDiscordPlayerVoiceHandoff } = require('./Utils/Voice/persistentVoiceConnection');
-const { bindMusicPlayerEvents } = require('./Utils/Media/musicController');
 
 const { databaseKontrolEt } = require('./Utils/Core/databaseKontrol.js');
 const { loadEvents } = require('./Handlers/Core/eventHandler');
@@ -41,21 +35,6 @@ EventEmitter.defaultMaxListeners = 120;
 
 client.commands = new Collection();
 client.userTempVoiceChannels = new Map();
-
-const player = new Player(client);
-bindDiscordPlayerVoiceHandoff(player);
-bindMusicPlayerEvents(player);
-const musicExtractorsReady = (async () => {
-    const extractorsWithoutLegacySpotify = DefaultExtractors.filter(
-        extractor => extractor.identifier !== 'com.discord-player.spotifyextractor'
-    );
-    await player.extractors.loadMulti(extractorsWithoutLegacySpotify);
-    await player.extractors.register(SpotifyExtractor, { market: 'TR' });
-    await player.extractors.register(YoutubeMusicExtractor, {});
-    console.log('🎵 [MÜZİK] Spotify, YouTube Music, SoundCloud, Apple Music ve Deezer kaynakları hazır');
-})().catch((error) => {
-    console.error('🔴 [MÜZİK] Extractorlar yüklenemedi:', error);
-});
 
 const { hookConsole, setConsoleInterceptor } = require('./Utils/Core/logger');
 hookConsole();
@@ -90,7 +69,6 @@ async function startBot() {
     const eventStats = loadEvents(client);
 
     await client.login(DISCORD_TOKEN);
-    await musicExtractorsReady;
     const emojiStats = await emojiler.loadApplicationEmojis(client);
     console.log(
         `✔️ [EMOJİ] ${emojiStats.count} Application Emoji hazır `
