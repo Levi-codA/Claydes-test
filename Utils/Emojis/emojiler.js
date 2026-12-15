@@ -52,7 +52,19 @@ async function fetchApplicationEmojis(client) {
     throw new Error("Discord uygulaması hazır olmadığı için Application Emojis yüklenemedi.");
   }
 
-  const fetched = await client.application.emojis.fetch();
+  let fetched;
+  try {
+    fetched = await client.application.emojis.fetch();
+  } catch (error) {
+    // Micup'ta uygulama emojisi uç noktası yok (404). Emojisiz devam et.
+    console.warn(`🟡 [EMOJİ] Uygulama emojileri alınamadı (${error?.status || error?.code || error?.message}); emojisiz devam ediliyor.`);
+    emojisByLookupKey = new Map();
+    emojisById = new Map();
+    ambiguousLookupKeys = [];
+    initialized = true;
+    loadedAt = new Date();
+    return getStatus();
+  }
   const nextSyncStats = await ensureDefaultApplicationEmojis(client, fetched);
   const nextByLookupKey = new Map();
   const nextById = new Map();
