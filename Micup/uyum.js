@@ -19,7 +19,8 @@ function v2Embed(json) {
   for (const m of metin.join('\n').split('\n')) (m.startsWith('-# ') ? alt : govde).push(m.startsWith('-# ') ? m.slice(3) : m);
   const d = govde.join('\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 4000);
   if (d) e.setDescription(d);
-  if (alt.length) e.setFooter({ text: alt.join(' • ').replace(/<t:\d+(?::\w)?>/g, '').slice(0, 2000) });
+  const altMetin = alt.join(' • ').replace(/<t:\d+(?::\w)?>/g, '').replace(/\s*•\s*$/, '').trim().slice(0, 2000);
+  if (altMetin) e.setFooter({ text: altMetin });
   if (json.accent_color != null) e.setColor(json.accent_color);
   if (kucuk) e.setThumbnail(kucuk);
   if (buyuk) e.setImage(buyuk);

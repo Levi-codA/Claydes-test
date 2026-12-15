@@ -30,3 +30,19 @@ for (const [ad, yontemler] of Object.entries(SINIFLAR)) {
     Sinif.prototype[y] = yeni;
   }
 }
+
+// Webhook oluştururken avatar gönderimi Micup'ta hata verirse (boş base64), avatarsız tekrar dene.
+for (const ad of ['TextChannel', 'NewsChannel', 'VoiceChannel', 'StageChannel', 'ForumChannel', 'MediaChannel']) {
+  const Sinif = djs[ad];
+  const eski = Sinif?.prototype?.createWebhook;
+  if (typeof eski !== 'function' || eski.__micup) continue;
+  const yeni = async function (opts, ...rest) {
+    try { return await eski.call(this, opts, ...rest); }
+    catch (e) {
+      if (opts && opts.avatar) { const { avatar, ...avatarsiz } = opts; return eski.call(this, avatarsiz, ...rest); }
+      throw e;
+    }
+  };
+  yeni.__micup = true;
+  Sinif.prototype.createWebhook = yeni;
+}
