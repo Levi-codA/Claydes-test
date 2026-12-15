@@ -87,7 +87,7 @@ async function calistir(komut, ad, client, message, args, prefix) {
     options: { getUser: g, getMember: (n) => secim['_m_' + n] ?? null, getString: g, getInteger: g, getNumber: g, getBoolean: g, getChannel: g, getRole: g,
       getSubcommand: () => alt, getSubcommandGroup: () => null, getAttachment: () => message.attachments?.first() || null },
     async deferReply() { ia.deferred = true; message.channel.sendTyping?.().catch(() => null); },
-    async reply(p) { ia.replied = true; const v = hazirla(p); gonderilen = await message.reply(v).catch(() => message.channel.send(v)); return gonderilen; },
+    async reply(p) { ia.replied = true; const v = hazirla(p); gonderilen = await message.reply(v).catch(() => message.channel.send(v)); return p && p.withResponse ? { resource: { message: gonderilen } } : gonderilen; },
     async editReply(p) { ia.replied = true; if (!gonderilen) return ia.reply(p); const v = hazirla(p); delete v.allowedMentions; v.attachments = v.attachments || []; return (gonderilen = await gonderilen.edit(v)); },
     async followUp(p) { return message.channel.send(hazirla(p)); },
     async fetchReply() { return gonderilen; },

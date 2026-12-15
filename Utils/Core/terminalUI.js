@@ -589,7 +589,7 @@ function startRuntimeMonitor(client, stats = {}) {
     ? Math.max(250, Math.min(configuredRefresh, 60_000))
     : 1000;
   const interactive = Boolean(process.stdout.isTTY)
-    && process.env.TERMINAL_LIVE_DASHBOARD !== "0";
+    && process.env.TERMINAL_LIVE_DASHBOARD === "1";
   const activities = [parseLogLine(
     `[İZLEME] Canlı metrik akışı ${refreshMs} ms yenileme aralığıyla başlatıldı.`,
     "log",
