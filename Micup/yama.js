@@ -25,7 +25,19 @@ for (const [ad, yontemler] of Object.entries(SINIFLAR)) {
   for (const y of yontemler) {
     const eski = Sinif.prototype[y];
     if (typeof eski !== 'function' || eski.__micup) continue;
-    const yeni = function (payload, ...rest) { return eski.call(this, v2Temizle(payload), ...rest); };
+    const yeni = async function (payload, ...rest) {
+      const temiz = v2Temizle(payload);
+      try { return await eski.call(this, temiz, ...rest); }
+      catch (e) {
+        // Micup bileşenlerden birini reddederse mesajı bileşensiz (embed + dosya) göndermeyi dene.
+        if (e?.code === 'INVALID_FORM_BODY' && temiz && typeof temiz === 'object' && temiz.components?.length) {
+          console.warn(`🟡 [MİCUP] ${ad}.${y}: bileşenler reddedildi, bileşensiz gönderiliyor. Ayrıntı: ${JSON.stringify(e.rawError?.errors || e.message).slice(0, 600)}`);
+          const { components, ...geri } = temiz;
+          return eski.call(this, geri, ...rest);
+        }
+        throw e;
+      }
+    };
     yeni.__micup = true;
     Sinif.prototype[y] = yeni;
   }
@@ -98,5 +110,29 @@ for (const ad of ['ButtonBuilder', 'StringSelectMenuOptionBuilder']) {
     if (typeof eski !== 'function' || eski.__micup) continue;
     const yeni = function (...a) { return eski.call(this, ...a.map((x) => (Array.isArray(x) ? x.map(temizEmoji) : temizEmoji(x)))); };
     yeni.__micup = true; S.prototype[y] = yeni;
+  }
+}
+
+// Yeni tip modal (Label/TextDisplay) Micup'ta yok: klasik "satır + metin kutusu" biçimine çevir.
+{
+  const modalDuzelt = (m) => {
+    const j = typeof m?.toJSON === 'function' ? m.toJSON() : m;
+    if (!j || !Array.isArray(j.components) || !j.components.some((c) => c.type === 18 || c.type === 10)) return m;
+    const satirlar = [];
+    for (const c of j.components) {
+      if (c.type === 18 && c.component?.type === 4) {
+        const girdi = { ...c.component, label: String(c.label || 'Değer').slice(0, 45) };
+        if (c.description && !girdi.placeholder) girdi.placeholder = String(c.description).slice(0, 100);
+        satirlar.push({ type: 1, components: [girdi] });
+      } else if (c.type === 1) satirlar.push(c);
+    }
+    return { ...j, components: satirlar.slice(0, 5) };
+  };
+  for (const ad of Object.keys(SINIFLAR)) {
+    const Sinif = djs[ad];
+    const eski = Sinif?.prototype?.showModal;
+    if (typeof eski !== 'function' || eski.__micup) continue;
+    const yeni = function (modal, ...rest) { return eski.call(this, modalDuzelt(modal), ...rest); };
+    yeni.__micup = true; Sinif.prototype.showModal = yeni;
   }
 }
