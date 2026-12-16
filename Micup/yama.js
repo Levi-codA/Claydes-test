@@ -82,3 +82,21 @@ for (const ad of ['ButtonBuilder', 'StringSelectMenuOptionBuilder']) {
     djs.Message.prototype.react = yeniReact;
   }
 }
+
+// Seçim menüsü seçeneklerinde (ham nesne olarak verilen) boş/geçersiz emojileri temizle.
+{
+  const temizEmoji = (o) => {
+    if (!o || typeof o !== 'object') return o;
+    const d = typeof o.toJSON === 'function' ? null : o;
+    if (!d) return o;
+    if ('emoji' in d && (!d.emoji || (typeof d.emoji === 'object' && !d.emoji.id && !d.emoji.name))) { const { emoji, ...geri } = d; return geri; }
+    return o;
+  };
+  const S = djs.StringSelectMenuBuilder;
+  for (const y of ['addOptions', 'setOptions']) {
+    const eski = S?.prototype?.[y];
+    if (typeof eski !== 'function' || eski.__micup) continue;
+    const yeni = function (...a) { return eski.call(this, ...a.map((x) => (Array.isArray(x) ? x.map(temizEmoji) : temizEmoji(x)))); };
+    yeni.__micup = true; S.prototype[y] = yeni;
+  }
+}

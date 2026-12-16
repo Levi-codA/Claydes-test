@@ -47,7 +47,6 @@ async function startBot() {
     setupBlacklistServers(client);
     const burcGönderici = require('./Utils/Engagement/burcGönderici');
     burcGönderici(client);
-    const autoBackup = require('./Utils/Backup/autoBackup');
     const randomMediaScheduler = require("./Utils/Media/randomMediaScheduler");
     const { cekilisleriYukle } = require('./Utils/Engagement/çekilişKontrol.js');
     const { oylamaKontrolYukle } = require("./Utils/Engagement/oylamaKontrol.js");
@@ -60,7 +59,6 @@ async function startBot() {
 
     require('./Utils/Core/logger.js').hookConsole();
     require('./Utils/Scheduling/haberKontrol.js')(client);
-    require("./Utils/Backup/yedekAlıcı")(client);
     require('./Utils/Tickets/ticketExpiry')(client);
 
     databaseKontrolEt();
@@ -87,7 +85,6 @@ async function startBot() {
     if (oyYarismasiCommand?.restorePolls) {
         await oyYarismasiCommand.restorePolls(client);
     }
-    autoBackup(client);
     randomMediaScheduler(client);
     hatirlatmaKomut.hatirlatmalariYukle(client);
     cekilisleriYukle(client);

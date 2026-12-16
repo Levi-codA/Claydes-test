@@ -86,14 +86,9 @@ function createRegistry(client) {
     for (const id of Object.keys(alinti.getGuildSettings(g.id))) if (!p.channels.some(v => v.channelId === id)) alinti.removeChannelSetting(g.id, id);
     for (const v of p.channels) alinti.saveChannelSetting(g.id, v.channelId, v);
   }, { command: 'alıntı-rol', pattern: 'B' });
-  ekle('yedek-plani', 'Otomatik yedekleme planı', 'Yedek', 'Bot dosyalarının günlük yedekleme saatini belirleyin.', 'Utils/Backup/autoBackup.js', [b('enabled', 'Günlük yedek etkin', true), n('hour', 'Saat', 0, 23, 0), n('minute', 'Dakika', 0, 59, 0), s('timeZone', 'Saat dilimi', [['Europe/Istanbul', 'İstanbul · UTC+3']]), t('backupRoot', 'Yedeklenecek klasör', 1000, { minLength: 1 })], () => require('../Utils/Backup/autoBackup').getBotBackupConfig(), (g, p) => {
-    const yedek = require('../Utils/Backup/autoBackup');
-    if (p.backupRoot !== undefined) { const hata = yedek.validateBotBackupRoot(p.backupRoot); if (hata) throw new AyarHatasi(hata); }
-    return yedek.saveBotBackupConfig(p);
-  }, { command: 'yedek-sistemi', scope: 'global', pattern: 'YAML', note: 'Bu plan bot genelindedir; tüm sunucular için aynı ayardır. Mevcut zamanlayıcı yalnız Europe/Istanbul saat dilimini destekler. Değişiklik bir sonraki dakika kontrolünde okunur.' });
 
   const context = { client, ekle, b, n, t, c, r, e, s, a, l, birlestir, tekilKanallar };
-  for (const module of ['./modules/automod', './modules/moderation', './modules/serverManagement', './modules/modmail', './modules/community', './modules/engagement', './modules/system', './modules/backupGeneral']) require(module)(context);
+  for (const module of ['./modules/automod', './modules/moderation', './modules/serverManagement', './modules/modmail', './modules/community', './modules/engagement', './modules/system']) require(module)(context);
   return liste;
 }
 module.exports = { createRegistry };

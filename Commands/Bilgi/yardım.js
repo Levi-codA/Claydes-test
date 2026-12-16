@@ -75,7 +75,6 @@ module.exports = {
       Kurulumlu: emojiler.ayar,
       Moderasyon: emojiler.ban,
       Sunucu: emojiler.fourdkalp,
-      Yedek: emojiler.bulut,
     };
 
     const categoryOrder = [
@@ -87,7 +86,6 @@ module.exports = {
       "Kurulumlu",
       "Bildirim",
       "Bot",
-      "Yedek",
     ];
 
     const formatString = (str) =>
@@ -213,12 +211,6 @@ module.exports = {
         label: "Kullanıcı Sistemleri",
         emoji: emojiler.kullanici,
         commands: ["afk", "hatırlatıcı", "doğum-günü", "davet-bilgi", "stat"],
-      },
-      {
-        id: "yedek-sistemleri",
-        label: "Yedek Sistemleri",
-        emoji: emojiler.bulut,
-        commands: ["yedek-sistemi", "yedekten-kur"],
       },
     ];
 
